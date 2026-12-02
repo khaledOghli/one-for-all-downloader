@@ -12,7 +12,7 @@
     : /Mac/.test(ua) ? "mac"
     : /Win/.test(ua) ? "windows"
     : /Linux|CrOS/.test(ua) ? "linux" : null;
-  const names = { mac: "Mac", windows: "Windows", android: "Android", iphone: "iPhone", linux: "Linux", extension: "your browser" };
+  const names = { mac: "Mac", windows: "Windows", android: "Android", iphone: "iPhone", linux: "Linux", extension: "the browser" };
 
   const fileName = (path) => decodeURIComponent(path.split("/").pop());
   const link = (entry, text, primary) => {
@@ -31,7 +31,7 @@
     const key = el.dataset.act;
     const entry = d[key];
     if (entry?.file) {
-      el.append(link(entry, `Download for ${names[key]}`, key === os || (!os && key === "mac")));
+      el.append(link(entry, key === "extension" ? "Download the extension" : `Download for ${names[key]}`, key === os || (!os && key === "mac")));
       if (entry.size) {
         const s = document.createElement("span");
         s.className = "size";

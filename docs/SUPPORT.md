@@ -21,7 +21,7 @@
 4. If the phone says "App not installed", it is an older phone: use the version for phones
    from before 2017.
 
-### Browser button
+### Browser extension {#browser-button}
 
 1. Unzip "One for All (browser extension).zip".
 2. Chrome, Edge or Brave: open `chrome://extensions`, turn on Developer mode, press Load

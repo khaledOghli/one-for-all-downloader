@@ -17,6 +17,6 @@ window.OFA = {
     android: { file: REL + "OneForAll-Android.apk", size: "65 MB", needs: "Android 7 or newer" },
     androidOld: { file: REL + "OneForAll-Android-older.apk", size: "58 MB", needs: "phones from before about 2017" },
     iphone: { file: null, size: "", needs: "iPhone and iPad, iOS 17 or newer" },
-    extension: { file: REL + "OneForAll-browser-extension.zip", size: "15 kB", needs: "Chrome, Edge, Brave and Firefox, with the desktop app" },
+    extension: { file: REL + "OneForAll-browser-extension.zip", size: "15 kB", needs: "For Chrome, Edge, Brave and Firefox on a computer" },
   },
 };
