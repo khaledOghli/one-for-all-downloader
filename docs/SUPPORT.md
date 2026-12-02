@@ -4,15 +4,31 @@
 
 ### Mac
 
-1. Open "One for All (Mac).dmg" and drag One for All into Applications.
+1. Open the downloaded `.dmg` and drag One for All into Applications. There is one for Macs
+   with an Apple chip (M1 and later) and one for Macs with an Intel chip; Apple menu, About
+   This Mac shows which you have.
 2. The first time, macOS may say it cannot check the app for malicious software. Press Done,
    open System Settings, Privacy & Security, scroll down and press Open Anyway next to
    One for All, then confirm. After that it opens normally.
-3. It needs macOS 12 or newer and a Mac with an Apple chip.
+3. It needs macOS 12 or newer.
+
+### Windows
+
+1. Open `OneForAll-Windows-setup.exe` and follow the installer. It installs for your account
+   only and needs no administrator password.
+2. If Windows says "Windows protected your PC", press More info, then Run anyway. It says
+   that about every new program that is not from the Microsoft Store.
+3. It needs Windows 10 or 11, 64-bit.
+
+### Linux
+
+1. Open `OneForAll-Linux.deb` with Software Install (Ubuntu, Debian, Mint and others that use
+   .deb packages), or run `sudo apt install ./OneForAll-Linux.deb` in a terminal.
+2. One for All is then in your list of apps.
 
 ### Android
 
-1. Download "One for All (Android).apk" on the phone, or send it to the phone by chat, email
+1. Download `OneForAll-Android.apk` on the phone, or send it to the phone by chat, email
    or cable.
 2. Open the file. Android asks to allow installing from the app you opened it with: allow it,
    then press Install.
@@ -23,14 +39,14 @@
 
 ### Browser extension {#browser-button}
 
-1. Unzip "One for All (browser extension).zip".
+1. Unzip `OneForAll-browser-extension.zip`.
 2. Chrome, Edge or Brave: open `chrome://extensions`, turn on Developer mode, press Load
    unpacked and choose the unzipped folder.
 3. Firefox: open `about:debugging`, This Firefox, Load Temporary Add-on, and choose
    `manifest.json` in the folder.
 4. The button needs the desktop app installed on the same computer.
 
-### iPhone and iPad
+### iPhone and iPad {#iphone}
 
 The App Store does not accept downloaders like this one, so there is no iPhone app to install
 yet. You can use the app from Safari meanwhile: on your computer, open One for All, then

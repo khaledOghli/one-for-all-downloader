@@ -38,6 +38,12 @@
         s.textContent = `${entry.size} · version ${cfg.version}`;
         el.append(s);
       }
+    } else if (entry?.page) {
+      const a = document.createElement("a");
+      a.className = key === os ? "button primary" : "button";
+      a.href = entry.page;
+      a.textContent = entry.label;
+      el.append(a);
     } else {
       const s = document.createElement("span");
       s.className = "soon";
@@ -47,17 +53,18 @@
   }
 
   // Second choices inside a card: Intel Macs, older Android phones.
-  const also = { macIntel: "For Macs with an Intel chip", androidOld: "Older phone? Get the version for" };
+  const also = { macIntel: "Mac with an Intel chip?", androidOld: "Older phone? Get the version for" };
+  const alsoLink = { macIntel: "Get the Intel version", androidOld: "phones from before 2017" };
   for (const el of document.querySelectorAll("[data-also]")) {
     const entry = d[el.dataset.also];
     if (!entry?.file) {
-      if (el.dataset.also === "macIntel") el.textContent = "Macs with an Intel chip: coming soon.";
+      el.hidden = true;
       continue;
     }
     const a = document.createElement("a");
     a.href = entry.file;
     a.setAttribute("download", fileName(entry.file));
-    a.textContent = el.dataset.also === "androidOld" ? "phones from before 2017" : "Intel chip version";
+    a.textContent = alsoLink[el.dataset.also];
     el.append(`${also[el.dataset.also]} `, a, entry.size ? ` (${entry.size}).` : ".");
   }
 
@@ -79,6 +86,10 @@
     main.setAttribute("download", fileName(mine.file));
     label.textContent = `Download for ${names[os]}`;
     meta.textContent = `Free · ${mine.size} · version ${cfg.version}`;
+  } else if (mine?.page) {
+    main.href = mine.page;
+    label.textContent = mine.label;
+    meta.textContent = mine.meta ?? "";
   } else if (os) {
     label.textContent = `See what runs on ${names[os]}`;
     meta.textContent = `${names[os]} version coming soon`;
