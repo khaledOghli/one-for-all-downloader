@@ -36,16 +36,24 @@ from links could pass, but it would no longer be this app. The plan that works:
 | Support email | **missing:** put it in `site/downloads.js` (`contact`), then run `python3 site/make.py` |
 
 **Live at https://one-for-all-app.vercel.app** (Vercel project `one-for-all-app`, free plan,
-no own domain). To publish a change: put the new installers in `site/downloads/`, update
-`site/downloads.js`, run `python3 site/make.py`, then
-`cd site && npx vercel deploy --prod --yes --archive=tgz` (`--archive=tgz` because the Mac
-installer is over Vercel's 100 MB limit for single uploads). The free plan includes 100 GB of
-traffic a month, about 550 Mac or 1,500 Android downloads.
+no own domain). Vercel is connected to this GitHub repository and builds the `site` folder:
+every push to `main` updates the website by itself.
+
+Installers live in the GitHub release, under fixed names, and the site links to
+`releases/latest/download/<name>`, so a new release needs no change to the site:
+
+- Built by `.github/workflows/release.yml` when a tag such as `v0.2.0` is pushed (or by hand:
+  `gh workflow run Build -f tag=v0.2.0`): `OneForAll-Mac-AppleChip.dmg`,
+  `OneForAll-Mac-Intel.dmg`, `OneForAll-Windows-setup.exe`, `OneForAll-Linux.deb`,
+  `OneForAll-Linux.AppImage`.
+- Uploaded by hand (`gh release upload`): `OneForAll-Android.apk`,
+  `OneForAll-Android-older.apk`, `OneForAll-browser-extension.zip`.
+
+The free plan includes 100 GB of traffic a month for the pages; the installers come from
+GitHub, which does not count against it.
 
 Any other static host works too (GitHub Pages, Netlify, Cloudflare Pages). The installers
-are too large for GitHub Pages (100 MB per file): put them in a GitHub release and write
-those addresses into `site/downloads.js`. A tag such as `v0.1.0` makes
-`.github/workflows/release.yml` build the Mac (both chips), Windows and Linux installers.
+are too large for GitHub Pages (100 MB per file): keep them in the GitHub release.
 
 ## Google Play: checklist
 

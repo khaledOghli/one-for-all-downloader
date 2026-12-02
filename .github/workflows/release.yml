@@ -7,6 +7,11 @@ on:
     branches: [main]
     tags: ["v*"]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to build installers for, e.g. v0.1.0
+        required: true
 
 permissions:
   contents: read
@@ -26,7 +31,7 @@ jobs:
       - run: cargo test -p ofa-core -p ofa-server
 
   installers:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     needs: test
     permissions:
       contents: write
@@ -50,13 +55,40 @@ jobs:
       - run: rustup target add ${{ matrix.target }}
       - run: npm ci
         working-directory: ui
-      - run: npm run app -- --target ${{ matrix.target }}
+      - if: runner.os != 'Linux'
+        run: npm run app -- --target ${{ matrix.target }}
         working-directory: ui
-      - name: Upload to a draft release
+      # Linux: the .deb first, so it is there even if the AppImage step fails.
+      # Build machines have no FUSE, and stripping newer system libraries breaks linuxdeploy.
+      - if: runner.os == 'Linux'
+        run: npm run app -- --target ${{ matrix.target }} --bundles deb
+        working-directory: ui
+      - if: runner.os == 'Linux'
+        continue-on-error: true
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+          NO_STRIP: "true"
+        run: npm run app -- --target ${{ matrix.target }} --bundles appimage
+        working-directory: ui
+      - name: Upload to the release
+        if: always()
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        # Fixed names, so the website's links never change between versions.
         run: |
           gh release create "$TAG" --draft --generate-notes || true
-          find target/${{ matrix.target }}/release/bundle -type f \( -name '*.dmg' -o -name '*-setup.exe' -o -name '*.AppImage' -o -name '*.deb' \) -print0 | xargs -0 gh release upload "$TAG" --clobber
+          mkdir -p out
+          b=target/${{ matrix.target }}/release/bundle
+          name() { for f in "$@"; do if [ -f "$f" ]; then cp "$f" "out/$OUT"; fi; done; }
+          case "${{ matrix.target }}" in
+            aarch64-apple-darwin) OUT=OneForAll-Mac-AppleChip.dmg name $b/dmg/*.dmg ;;
+            x86_64-apple-darwin) OUT=OneForAll-Mac-Intel.dmg name $b/dmg/*.dmg ;;
+            *windows*) OUT=OneForAll-Windows-setup.exe name $b/nsis/*-setup.exe ;;
+            *linux*)
+              OUT=OneForAll-Linux.deb name $b/deb/*.deb
+              OUT=OneForAll-Linux.AppImage name $b/appimage/*.AppImage ;;
+          esac
+          ls -l out
+          find out -type f -print0 | xargs -0 -r gh release upload "$TAG" --clobber
