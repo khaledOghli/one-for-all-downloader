@@ -1,0 +1,4 @@
+{ "version": "0.0.1", "configurations": [
+  { "name": "web", "runtimeExecutable": "/usr/bin/env", "runtimeArgs": ["OFA_DATA_DIR=.data", "cargo", "run", "--release", "-p", "ofa-server", "--", "serve"], "port": 4870 },
+  { "name": "site", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "4880", "--bind", "127.0.0.1", "--directory", "site"], "port": 4880 }
+] }

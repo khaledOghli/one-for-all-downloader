@@ -1,0 +1,19 @@
+:root { color-scheme: light dark; --ground: #fff; --ink: #10231e; --muted: #536761; --line: #dbe3de; --tint: #e2f1eb; --stored: #14705a; }
+@media (prefers-color-scheme: dark) { :root { --ground: #141d1a; --ink: #e9f1ed; --muted: #9db2aa; --line: #26332e; --tint: #16302a; --stored: #5fd0ae; } }
+* { box-sizing: border-box; margin: 0; }
+body { inline-size: 340px; padding: 16px; background: var(--ground); color: var(--ink); font: 14px/1.45 system-ui, sans-serif; display: grid; gap: 12px; }
+[hidden] { display: none !important; }
+header { display: flex; align-items: center; gap: 10px; }
+h1 { font-size: 16px; }
+h2 { font-size: 13px; color: var(--muted); padding-block-end: 4px; }
+#title { font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+button { font: inherit; font-weight: 600; color: inherit; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: none; cursor: pointer; inline-size: 100%; }
+button.go { background: #ffc53d; border-color: transparent; color: #1d1600; }
+button:disabled { opacity: 0.5; cursor: default; }
+button:focus-visible { outline: 2px solid var(--stored); outline-offset: 2px; }
+#ask { display: grid; gap: 10px; }
+ul { list-style: none; padding: 0; display: grid; gap: 6px; max-block-size: 240px; overflow-y: auto; }
+li button { text-align: start; font-weight: 500; display: flex; gap: 8px; align-items: center; }
+li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+li b { font-size: 11px; background: var(--tint); color: var(--stored); padding: 2px 7px; border-radius: 6px; }

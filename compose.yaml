@@ -1,0 +1,17 @@
+services:
+  ofa:
+    build: .
+    ports: ["127.0.0.1:4870:4870"]
+    environment:
+      OFA_TRUST_PROXY: "true"
+      OFA_MAX_FILE_MB: "2048"
+      OFA_KEEP_MINUTES: "120"
+      OFA_DISK_GB: "50"
+    volumes: ["data:/data"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+volumes:
+  data:

@@ -1,0 +1,726 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 71;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04E5DDB5F597EAD240950033 /* Share.appex in Embed Extensions */ = {isa = PBXBuildFile; fileRef = 1D3FDCC7DEE634853973DE34 /* Share.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2C24CD93D3D1D73E94359BB1 /* Lame.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D197E5376470A913531CAA6C /* Lame.framework */; };
+		CDF3C4280CEE10BDADAC2B91 /* Python.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7587D5819B7C6E37FB5EDD66 /* Python.xcframework */; };
+		EFD8F14EED300357C5AA7117 /* Lame.framework in Embed Python and LAME */ = {isa = PBXBuildFile; fileRef = D197E5376470A913531CAA6C /* Lame.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F7EFE9604B8529C1F2CE9A04 /* Python.xcframework in Embed Python and LAME */ = {isa = PBXBuildFile; fileRef = 7587D5819B7C6E37FB5EDD66 /* Python.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		08EC1699B761F7ADFF5BF1B7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 244210E48437B6556980A702 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9DE3781D6A876872ADC93E92;
+			remoteInfo = OneForAll;
+		};
+		202028EC65F011D492340B16 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 244210E48437B6556980A702 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 502F3B766058CB17B1E44E5C;
+			remoteInfo = Lame;
+		};
+		8D196CE9EDFB89312D634C8D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 244210E48437B6556980A702 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4BBA896C8422676A1BD47DE5;
+			remoteInfo = Share;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8A1EED22144C3F04485A69EE /* Embed Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				04E5DDB5F597EAD240950033 /* Share.appex in Embed Extensions */,
+			);
+			name = "Embed Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5FF11EF8F31594B8C972FC2 /* Embed Python and LAME */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				F7EFE9604B8529C1F2CE9A04 /* Python.xcframework in Embed Python and LAME */,
+				EFD8F14EED300357C5AA7117 /* Lame.framework in Embed Python and LAME */,
+			);
+			name = "Embed Python and LAME";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1D3FDCC7DEE634853973DE34 /* Share.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Share.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		686E49EDA54B6C6DEA3A0982 /* OneForAll.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OneForAll.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7587D5819B7C6E37FB5EDD66 /* Python.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Python.xcframework; path = Engine/Python.xcframework; sourceTree = "<group>"; };
+		A100FB0EEB26B71EBCE1FE40 /* Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D197E5376470A913531CAA6C /* Lame.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Lame.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		74AF75391F85D3046D87A1C9 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 4BBA896C8422676A1BD47DE5 /* Share */;
+		};
+		E4BDF0C285B0023C8B84518D /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				python/engine.py,
+			);
+			target = 9DE3781D6A876872ADC93E92 /* OneForAll */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		0BA322B3B00063EE4BC1E174 /* Tests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Tests; sourceTree = "<group>"; };
+		678BE401C17CE777A31C2147 /* lame */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); name = lame; path = ../lame/src; sourceTree = "<group>"; };
+		80861D5775F756BCC674F79D /* App */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (E4BDF0C285B0023C8B84518D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = App; sourceTree = "<group>"; };
+		8268FCFDC9A3E7C119C2E289 /* Share */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (74AF75391F85D3046D87A1C9 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Share; sourceTree = "<group>"; };
+		E71FDAE44280FFE6BC5D17DB /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		146F27962DA79901C7E74449 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		22E81C56C01CDE903D67EDD8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CDF3C4280CEE10BDADAC2B91 /* Python.xcframework in Frameworks */,
+				2C24CD93D3D1D73E94359BB1 /* Lame.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D5B89F289424AF9D8AC67CD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		57547330E0B6E4ACFC23D66F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A3E27B8CA818264D75C8D81 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				686E49EDA54B6C6DEA3A0982 /* OneForAll.app */,
+				1D3FDCC7DEE634853973DE34 /* Share.appex */,
+				D197E5376470A913531CAA6C /* Lame.framework */,
+				A100FB0EEB26B71EBCE1FE40 /* Tests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4813494D137E1631BBA301D5 = {
+			isa = PBXGroup;
+			children = (
+				80861D5775F756BCC674F79D /* App */,
+				8268FCFDC9A3E7C119C2E289 /* Share */,
+				E71FDAE44280FFE6BC5D17DB /* Shared */,
+				0BA322B3B00063EE4BC1E174 /* Tests */,
+				678BE401C17CE777A31C2147 /* lame */,
+				7587D5819B7C6E37FB5EDD66 /* Python.xcframework */,
+				0A3E27B8CA818264D75C8D81 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		124EC5AFA0425BA5791B12CD /* Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1139D27A0EF64C29394062F /* Build configuration list for PBXNativeTarget "Tests" */;
+			buildPhases = (
+				472CA904E5E9AB7C9D6F6A97 /* Sources */,
+				57547330E0B6E4ACFC23D66F /* Frameworks */,
+				86F3907970A1B90AFE30652B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1688F0D9726D5C3B3302AC77 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				0BA322B3B00063EE4BC1E174 /* Tests */,
+			);
+			name = Tests;
+			productName = Tests;
+			productReference = A100FB0EEB26B71EBCE1FE40 /* Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		4BBA896C8422676A1BD47DE5 /* Share */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 30F3F027C1E97FAF57C46467 /* Build configuration list for PBXNativeTarget "Share" */;
+			buildPhases = (
+				C461C80DF5BA339017E1298C /* Sources */,
+				4D5B89F289424AF9D8AC67CD /* Frameworks */,
+				9E5312C5D20442EE5545DB0D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8268FCFDC9A3E7C119C2E289 /* Share */,
+				E71FDAE44280FFE6BC5D17DB /* Shared */,
+			);
+			name = Share;
+			productName = Share;
+			productReference = 1D3FDCC7DEE634853973DE34 /* Share.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		502F3B766058CB17B1E44E5C /* Lame */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1AD6F07DB1CF91514F0A239E /* Build configuration list for PBXNativeTarget "Lame" */;
+			buildPhases = (
+				62D0E9B8FC6D03743B1A1522 /* Sources */,
+				146F27962DA79901C7E74449 /* Frameworks */,
+				A3D84E3FEC9247117616AAAC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				678BE401C17CE777A31C2147 /* lame */,
+			);
+			name = Lame;
+			productName = Lame;
+			productReference = D197E5376470A913531CAA6C /* Lame.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		9DE3781D6A876872ADC93E92 /* OneForAll */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 596CE75A04875215AB9C7D1B /* Build configuration list for PBXNativeTarget "OneForAll" */;
+			buildPhases = (
+				70883C76E6C53060BC549786 /* Sources */,
+				22E81C56C01CDE903D67EDD8 /* Frameworks */,
+				E6CD9B6D9938B8FDFD52AD04 /* Resources */,
+				C5FF11EF8F31594B8C972FC2 /* Embed Python and LAME */,
+				11A4A60B518BF24989D48146 /* Install Python */,
+				8A1EED22144C3F04485A69EE /* Embed Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A3F753146CC75F6C392B1181 /* PBXTargetDependency */,
+				1753AA97C261822F72A387F4 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				80861D5775F756BCC674F79D /* App */,
+				E71FDAE44280FFE6BC5D17DB /* Shared */,
+			);
+			name = OneForAll;
+			productName = OneForAll;
+			productReference = 686E49EDA54B6C6DEA3A0982 /* OneForAll.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		244210E48437B6556980A702 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					4BBA896C8422676A1BD47DE5 = {
+						SystemCapabilities = {
+							com.apple.ApplicationGroups.iOS = {
+								enabled = 1;
+							};
+						};
+					};
+					9DE3781D6A876872ADC93E92 = {
+						SystemCapabilities = {
+							com.apple.ApplicationGroups.iOS = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = 0A7AACAE9B43F93449818556 /* Build configuration list for PBXProject "OneForAll" */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4813494D137E1631BBA301D5;
+			productRefGroup = 0A3E27B8CA818264D75C8D81 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9DE3781D6A876872ADC93E92 /* OneForAll */,
+				4BBA896C8422676A1BD47DE5 /* Share */,
+				502F3B766058CB17B1E44E5C /* Lame */,
+				124EC5AFA0425BA5791B12CD /* Tests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		86F3907970A1B90AFE30652B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E5312C5D20442EE5545DB0D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A3D84E3FEC9247117616AAAC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E6CD9B6D9938B8FDFD52AD04 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		11A4A60B518BF24989D48146 /* Install Python */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Install Python";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "set -e\ncd \"$PROJECT_DIR\"\n[ -d Engine/Python.xcframework ] || { echo \"error: run ./fetch-engine.sh first\"; exit 1; }\nmkdir -p \"$CODESIGNING_FOLDER_PATH/python-app\"\ncp App/python/engine.py \"$CODESIGNING_FOLDER_PATH/python-app/\"\ncp -R Engine/app_packages \"$CODESIGNING_FOLDER_PATH/\"\n. Engine/Python.xcframework/build/utils.sh\nexport EXPANDED_CODE_SIGN_IDENTITY=\"${EXPANDED_CODE_SIGN_IDENTITY:--}\"\ninstall_python Engine/Python.xcframework\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		472CA904E5E9AB7C9D6F6A97 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		62D0E9B8FC6D03743B1A1522 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		70883C76E6C53060BC549786 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C461C80DF5BA339017E1298C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1688F0D9726D5C3B3302AC77 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9DE3781D6A876872ADC93E92 /* OneForAll */;
+			targetProxy = 08EC1699B761F7ADFF5BF1B7 /* PBXContainerItemProxy */;
+		};
+		1753AA97C261822F72A387F4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 502F3B766058CB17B1E44E5C /* Lame */;
+			targetProxy = 202028EC65F011D492340B16 /* PBXContainerItemProxy */;
+		};
+		A3F753146CC75F6C392B1181 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4BBA896C8422676A1BD47DE5 /* Share */;
+			targetProxy = 8D196CE9EDFB89312D634C8D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		242147093D4892DBF9E6421D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OneForAll.app/OneForAll";
+			};
+			name = Release;
+		};
+		4EF7581118ED6B96490537AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Share/Share.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 63Q2PQM6WV;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Share/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "One for All";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		501C695BAB990C5D83C58FE2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+			};
+			name = Debug;
+		};
+		79B7FFDB0B608B0BF92DA287 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+			};
+			name = Release;
+		};
+		86D1EA942DA083BAA84B81DC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = NO;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_TESTABILITY = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"HAVE_CONFIG_H=1",
+				);
+				GCC_WARN_INHIBIT_ALL_WARNINGS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/../lame/include",
+					"$(PROJECT_DIR)/../lame/src",
+				);
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 3.100;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.lame;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		965E9B4BD6913F4CFE9BF1FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = NO;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"HAVE_CONFIG_H=1",
+				);
+				GCC_WARN_INHIBIT_ALL_WARNINGS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/../lame/include",
+					"$(PROJECT_DIR)/../lame/src",
+				);
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 3.100;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.lame;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		DDD3B0FEE3ECB240C1B02839 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OneForAll.app/OneForAll";
+			};
+			name = Debug;
+		};
+		E1D39E11494BB4CC6ECAF414 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 63Q2PQM6WV;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Engine",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "One for All";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					JavaScriptCore,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OBJC_BRIDGING_HEADER = App/Engine/Bridge.h;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F1CF987E43745CFADC3C9704 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Share/Share.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 63Q2PQM6WV;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Share/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "One for All";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F8229EDC80DC5B735F168D07 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 63Q2PQM6WV;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Engine",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "One for All";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					JavaScriptCore,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OBJC_BRIDGING_HEADER = App/Engine/Bridge.h;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0A7AACAE9B43F93449818556 /* Build configuration list for PBXProject "OneForAll" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				501C695BAB990C5D83C58FE2 /* Debug */,
+				79B7FFDB0B608B0BF92DA287 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1AD6F07DB1CF91514F0A239E /* Build configuration list for PBXNativeTarget "Lame" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				86D1EA942DA083BAA84B81DC /* Debug */,
+				965E9B4BD6913F4CFE9BF1FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		30F3F027C1E97FAF57C46467 /* Build configuration list for PBXNativeTarget "Share" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1CF987E43745CFADC3C9704 /* Debug */,
+				4EF7581118ED6B96490537AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		596CE75A04875215AB9C7D1B /* Build configuration list for PBXNativeTarget "OneForAll" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F8229EDC80DC5B735F168D07 /* Debug */,
+				E1D39E11494BB4CC6ECAF414 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B1139D27A0EF64C29394062F /* Build configuration list for PBXNativeTarget "Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DDD3B0FEE3ECB240C1B02839 /* Debug */,
+				242147093D4892DBF9E6421D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 244210E48437B6556980A702 /* Project object */;
+}

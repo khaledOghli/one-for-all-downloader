@@ -1,0 +1,10 @@
+target
+**/node_modules
+ui/dist
+.git
+.data
+docs
+mobile
+dist
+extension
+crates/desktop/tools

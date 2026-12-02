@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.22)
+project(mp3 C)
+set(LAME ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../lame)
+file(GLOB LAME_SOURCES ${LAME}/src/*.c)
+add_library(mp3 SHARED mp3.c ${LAME_SOURCES})
+target_include_directories(mp3 PRIVATE ${LAME}/include ${LAME}/src)
+target_compile_definitions(mp3 PRIVATE HAVE_CONFIG_H)
+target_compile_options(mp3 PRIVATE -O3 -fvisibility=hidden -Wno-shift-negative-value -Wno-absolute-value -Wno-tautological-pointer-compare)
+# Phones with 16 KB memory pages load nothing that is aligned for less.
+target_link_options(mp3 PRIVATE -Wl,-z,max-page-size=16384)
+target_link_libraries(mp3 PRIVATE m)

@@ -1,0 +1,23 @@
+<resources>
+    <color name="ground">#0B1D1A</color>
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+    </style>
+    <color name="tile">#113B35</color>
+    <!-- Shown while the app starts: the logo on its own colour. -->
+    <style name="Starting" parent="Theme.SplashScreen.IconBackground">
+        <item name="windowSplashScreenBackground">@color/ground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/icon_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/tile</item>
+        <item name="postSplashScreenTheme">@style/App</item>
+    </style>
+    <style name="Player" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+    <style name="Sheet" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+</resources>

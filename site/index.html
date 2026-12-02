@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One for All: save video, music and any file from any link</title>
+  <meta name="description" content="A free downloader for Mac, Windows, Linux and Android. Paste any link and keep the video, the sound or the file. Checked before it is kept. No account, no ads, no tracking.">
+  <meta name="theme-color" content="#0f3d34">
+  <meta property="og:title" content="One for All">
+  <meta property="og:description" content="Paste any link. Keep the file. Free, no account, no ads.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="downloads.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#get">Skip to downloads</a>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="One for All, home"><img src="icon.svg" alt="" width="32" height="32"><span>One for All</span></a>
+    <nav aria-label="Main">
+      <a href="#get">Download</a>
+      <a href="#does">What it does</a>
+      <a href="support.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">Paste any link.<br>Keep the file.</h1>
+        <p class="lede">A free downloader for video, music and every other kind of file. On your Mac, your PC and your phone. Every file is checked before it is kept. No account, no ads.</p>
+        <div class="cta">
+          <a class="button primary" id="main-download" href="#get">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="main-label">Download</span>
+          </a>
+          <p class="cta-meta" id="main-meta">Free · Version <span data-version>0.1.0</span></p>
+        </div>
+        <a class="other" href="#get">Other systems</a>
+      </div>
+
+      <figure class="strands" aria-hidden="true">
+        <svg viewBox="0 0 512 520" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <path id="s1" d="M104 0C104 190 192 176 192 286"/>
+            <path id="s2" d="M155 0C155 190 214 176 214 286"/>
+            <path id="s3" d="M206 0C206 190 235 176 235 286"/>
+            <path id="s4" d="M256 0C256 190 256 176 256 286"/>
+            <path id="s5" d="M306 0C306 190 277 176 277 286"/>
+            <path id="s6" d="M357 0C357 190 298 176 298 286"/>
+            <path id="s7" d="M408 0C408 190 320 176 320 286"/>
+          </defs>
+          <g class="lines">
+            <use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/><use href="#s7"/>
+          </g>
+          <g class="flow">
+            <use href="#s1" style="--d:0s"/><use href="#s2" style="--d:-1.1s"/><use href="#s3" style="--d:-2.3s"/><use href="#s4" style="--d:-0.6s"/><use href="#s5" style="--d:-1.7s"/><use href="#s6" style="--d:-2.9s"/><use href="#s7" style="--d:-0.3s"/>
+          </g>
+          <g class="tags">
+            <text x="104" y="38">.mp4</text><text x="206" y="70">.pdf</text><text x="306" y="44">.mp3</text><text x="408" y="78">.zip</text>
+          </g>
+          <rect class="box" x="150" y="280" width="212" height="148" rx="34"/>
+          <path class="tick" d="M218 354l26 24 50-52"/>
+        </svg>
+      </figure>
+    </section>
+
+    <section class="get" id="get" aria-labelledby="get-title">
+      <div class="section-head">
+        <h2 id="get-title">Get it for your system</h2>
+        <p>Each one is complete on its own: no account, no other program to install.</p>
+      </div>
+      <div class="systems" id="systems">
+        <article class="system" data-os="mac">
+          <h3>Mac</h3>
+          <p class="needs" data-needs="mac"></p>
+          <div class="act" data-act="mac"></div>
+          <p class="note" data-also="macIntel"></p>
+        </article>
+        <article class="system" data-os="windows">
+          <h3>Windows</h3>
+          <p class="needs" data-needs="windows"></p>
+          <div class="act" data-act="windows"></div>
+        </article>
+        <article class="system" data-os="android">
+          <h3>Android</h3>
+          <p class="needs" data-needs="android"></p>
+          <div class="act" data-act="android"></div>
+          <p class="note">Open the file on the phone and allow installing when Android asks. <span data-also="androidOld"></span></p>
+        </article>
+        <article class="system" data-os="iphone">
+          <h3>iPhone and iPad</h3>
+          <p class="needs" data-needs="iphone"></p>
+          <div class="act" data-act="iphone"></div>
+          <p class="note">The App Store does not take downloaders like this one. Meanwhile, open the desktop app's link in Safari: Settings, Phone.</p>
+        </article>
+        <article class="system" data-os="linux">
+          <h3>Linux</h3>
+          <p class="needs" data-needs="linux"></p>
+          <div class="act" data-act="linux"></div>
+        </article>
+        <article class="system" data-os="extension">
+          <h3>Browser button</h3>
+          <p class="needs" data-needs="extension"></p>
+          <div class="act" data-act="extension"></div>
+          <p class="note">Sends the page you are on to the app with one click.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="does" id="does" aria-labelledby="does-title">
+      <div class="section-head">
+        <h2 id="does-title">What it does</h2>
+      </div>
+      <ul class="features">
+        <li>
+          <h3>Any link</h3>
+          <p>Videos and sound from about 1,900 sites, whatever a web page plays, and plain files: documents, archives, programs, pictures. One link or a hundred at once.</p>
+        </li>
+        <li>
+          <h3>Checked before it is kept</h3>
+          <p>Every file is looked at on your own device: a program dressed up as a document, a hidden installer, an archive that would fill your disk. You are told plainly, before you open it.</p>
+        </li>
+        <li>
+          <h3>Pause, and pick up later</h3>
+          <p>Stop a large download, close the app, carry on tomorrow. It continues where it stopped and checks that the file arrived whole.</p>
+        </li>
+        <li>
+          <h3>Plays everywhere</h3>
+          <p>Videos are saved in a form every phone, TV and player opens, or in the original if you prefer. Sound alone as MP3, M4A or FLAC.</p>
+        </li>
+        <li>
+          <h3>Make it fit</h3>
+          <p>Smaller for a chat, cut, joined, turned into a GIF, a ringtone or text. Compression measures each video so it still looks the same.</p>
+        </li>
+        <li>
+          <h3>On your schedule</h3>
+          <p>Now, tonight or at a set time. Whole playlists, only the parts you pick, or every new video from a channel you follow.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="promise" aria-label="What we promise">
+      <p><strong>Free.</strong> No price, no trial, no limits.</p>
+      <p><strong>Nothing to sign up for.</strong> No account, no email.</p>
+      <p><strong>Nothing watching.</strong> No ads, no tracking, no analytics.</p>
+      <p><strong>Open.</strong> The code is published under the MIT and GPL licenses.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Before you install</h2>
+      <details>
+        <summary>My computer or phone warns about the app. Is it safe?</summary>
+        <p>The warning appears because the app does not come from a store. On a Mac, open System Settings, Privacy &amp; Security, and press Open Anyway. On Android, allow installing from the app you opened the file with; if Play Protect asks, choose "Install anyway". <a href="support.html#install">Step by step</a>.</p>
+      </details>
+      <details>
+        <summary>What can it not save?</summary>
+        <p>Services that lock their videos with copy protection (paid streaming and music services), private or deleted videos, and anything a site only shows after you sign in, unless you sign in yourself.</p>
+      </details>
+      <details>
+        <summary>Does anything I download go through your servers?</summary>
+        <p>No. The app talks to the site you are saving from, and to nothing of ours. We have no server that sees your links or files. <a href="privacy.html">Privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>Am I allowed to download this?</summary>
+        <p>That depends on the video or file and where you live. Save what you made yourself, what is free to share, or what the owner allows. <a href="terms.html">Terms of use</a>.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-brand"><img src="icon.svg" alt="" width="24" height="24"> One for All <span class="ver">Version <span data-version>0.1.0</span></span></div>
+    <nav aria-label="About">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Help</a>
+    </nav>
+    <p class="fine">Save only what you have the right to keep.</p>
+  </footer>
+</body>
+</html>

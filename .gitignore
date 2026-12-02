@@ -1,0 +1,15 @@
+/target
+node_modules
+/ui/dist
+/crates/desktop/gen
+.DS_Store
+*.log
+.env
+/.data
+/crates/desktop/tools
+
+/dist
+/site/downloads/*
+!/site/downloads/.keep
+/site/.vercel
+/mobile/ios/-

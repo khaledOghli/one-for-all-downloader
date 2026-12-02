@@ -1,0 +1,212 @@
+{
+ "macos-aarch64": [
+  {
+   "tool": "ytDlp",
+   "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_macos.zip",
+   "sha256": "43fc87fc581f64b48c366ce20b9cacb9c2949cc1ac4b9eca56fe25ac52dbb63b",
+   "take": []
+  },
+  {
+   "tool": "js",
+   "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-apple-darwin.zip",
+   "sha256": "9f0bf660393da2eaff044cdc7444cb08c73f235849b61d224d825a194ce7c98e",
+   "take": [
+    "deno"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "url": "https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffmpeg.zip",
+   "sha256": "1f66e9a690a7f1c9e60b012379f8869c11818d1797f45b21dbb2f2564ba61ae1",
+   "take": [
+    "ffmpeg"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "url": "https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffprobe.zip",
+   "sha256": "6ef2df5f575042923a28537ab37adf936f28bf3e7b85de23a1447ed447ec1dbd",
+   "take": [
+    "ffprobe"
+   ]
+  },
+  {
+   "tool": "galleryDl",
+   "url": "https://github.com/gdl-org/builds/releases/download/2026.12.01/gallery-dl_macos",
+   "sha256": "2336190facdc9e61ce8b896423493a3a8a5d54793b364dfcf4dadfd20e820f2a",
+   "take": [
+    "gallery-dl"
+   ]
+  }
+ ],
+ "macos-x86_64": [
+  {
+   "tool": "ytDlp",
+   "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_macos.zip",
+   "sha256": "43fc87fc581f64b48c366ce20b9cacb9c2949cc1ac4b9eca56fe25ac52dbb63b",
+   "take": []
+  },
+  {
+   "tool": "js",
+   "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-apple-darwin.zip",
+   "sha256": "4b2f5edd2639b7470f034238b321d7002d8dfb4726d8558f52c17afac370eb2c",
+   "take": [
+    "deno"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "url": "https://ffmpeg.martin-riedl.de/download/macos/amd64/1795212433_9.1/ffmpeg.zip",
+   "sha256": "35b3d82cccc2c1d644d49d15f5e57eb913a08ef68f798042c90eecec62c51f1e",
+   "take": [
+    "ffmpeg"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "url": "https://ffmpeg.martin-riedl.de/download/macos/amd64/1795212433_9.1/ffprobe.zip",
+   "sha256": "41ca7b7cba7992e33f1da3f1bf54db8ec103a4d387b1bfac3162062e8b1074ad",
+   "take": [
+    "ffprobe"
+   ]
+  }
+ ],
+ "linux-x86_64": [
+  {
+   "tool": "ytDlp",
+   "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_linux.zip",
+   "sha256": "cc4a3aa98fb438a1dac04a6fb006fe57acbeed00fc12db9ec84e3036dbbe6ccb",
+   "take": []
+  },
+  {
+   "tool": "js",
+   "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip",
+   "sha256": "e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609",
+   "take": [
+    "deno"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "url": "https://ffmpeg.martin-riedl.de/download/linux/amd64/1795205506_9.1/ffmpeg.zip",
+   "sha256": "707d4fa675932cc310e39e1506ac9224049786119689e345fed1c453a8a0896e",
+   "take": [
+    "ffmpeg"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "url": "https://ffmpeg.martin-riedl.de/download/linux/amd64/1795205506_9.1/ffprobe.zip",
+   "sha256": "5e4c53c9c86d6371027efa83d62c2cea00e02ded0234d8cc952d06c9259e4b33",
+   "take": [
+    "ffprobe"
+   ]
+  },
+  {
+   "tool": "galleryDl",
+   "url": "https://github.com/gdl-org/builds/releases/download/2026.12.01/gallery-dl_linux",
+   "sha256": "cfba15a99113b9cdb85ab7834184e614e4de47365e058be894bab37fa3a91115",
+   "take": [
+    "gallery-dl"
+   ]
+  }
+ ],
+ "linux-aarch64": [
+  {
+   "tool": "ytDlp",
+   "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_linux_aarch64.zip",
+   "sha256": "e80b05e7e7ae5e2b7ff480937b51699c733563bfa5c185a19dfceadc4e6191bf",
+   "take": []
+  },
+  {
+   "tool": "js",
+   "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip",
+   "sha256": "d49596c20b9788cf8f5d8ddf644103d4bde56ed239753f0bdb92ba9361d51905",
+   "take": [
+    "deno"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "url": "https://ffmpeg.martin-riedl.de/download/linux/arm64/1795204341_9.1/ffmpeg.zip",
+   "sha256": "e42242dd20b01cf9fe6cff1902b6e5e72be07c2b551d95abc8f332cdb0ff7d86",
+   "take": [
+    "ffmpeg"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "url": "https://ffmpeg.martin-riedl.de/download/linux/arm64/1795204341_9.1/ffprobe.zip",
+   "sha256": "a1561aa2136bce9f51dac9b13be4480466a3031f82907d551619dcdc3b867ccc",
+   "take": [
+    "ffprobe"
+   ]
+  }
+ ],
+ "windows-x86_64": [
+  {
+   "tool": "ytDlp",
+   "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_win.zip",
+   "sha256": "824860984b96ca01de09f98f7bfd74ed7bbdce72a3340b51af8b9dc5ee037a5f",
+   "take": []
+  },
+  {
+   "tool": "js",
+   "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-pc-windows-msvc.zip",
+   "sha256": "cba84b26e0df5ae7f74fc66b86a95b866872a86292ebd84fa1e959927edd93bf",
+   "take": [
+    "deno.exe"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "url": "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip",
+   "sha256": "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd",
+   "take": [
+    "ffmpeg.exe",
+    "ffprobe.exe"
+   ]
+  },
+  {
+   "tool": "galleryDl",
+   "url": "https://github.com/gdl-org/builds/releases/download/2026.12.01/gallery-dl_windows.exe",
+   "sha256": "49083fa8821cc8fb3020721c463fd98d481f09af99c722da4834c50a53752c58",
+   "take": [
+    "gallery-dl.exe"
+   ]
+  }
+ ],
+ "windows-aarch64": [
+  {
+   "tool": "ytDlp",
+   "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_win_arm64.zip",
+   "sha256": "289733d1c9be7b7be49f6eda99b1568a4a3bea3e56b047d2b9c57b8dc5eb66a4",
+   "take": []
+  },
+  {
+   "tool": "js",
+   "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-pc-windows-msvc.zip",
+   "sha256": "b413b92b735b50c198e8fe3b85af1aa50e29d5f72e229aab701d132286e14cef",
+   "take": [
+    "deno.exe"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "url": "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip",
+   "sha256": "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd",
+   "take": [
+    "ffmpeg.exe",
+    "ffprobe.exe"
+   ]
+  },
+  {
+   "tool": "galleryDl",
+   "url": "https://github.com/gdl-org/builds/releases/download/2026.12.01/gallery-dl_windows.exe",
+   "sha256": "49083fa8821cc8fb3020721c463fd98d481f09af99c722da4834c50a53752c58",
+   "take": [
+    "gallery-dl.exe"
+   ]
+  }
+ ]
+}

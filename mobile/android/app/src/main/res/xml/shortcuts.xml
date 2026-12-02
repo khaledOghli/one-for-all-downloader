@@ -1,0 +1,5 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="copied" android:enabled="true" android:icon="@drawable/ic_copied" android:shortcutShortLabel="@string/copied" android:shortcutLongLabel="@string/copied">
+        <intent android:action="android.intent.action.MAIN" android:targetPackage="dev.oneforall.app" android:targetClass="dev.oneforall.app.Copied" />
+    </shortcut>
+</shortcuts>

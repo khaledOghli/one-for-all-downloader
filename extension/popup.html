@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>One for All</title>
+  </head>
+  <body>
+    <header><img src="icons/icon-32.png" alt="" width="28" height="28" /><h1>One for All</h1></header>
+    <p id="title"></p>
+    <button id="page" class="go">Download this page</button>
+    <section id="found" hidden><h2>Playing on this page</h2><ul id="list"></ul></section>
+    <p id="none" class="muted" hidden>Nothing is playing here yet. Start the video, then open this again.</p>
+    <div id="ask" hidden>
+      <p class="muted">To find the videos pages play, this needs to see what they load. It stays on this computer.</p>
+      <button id="allow">Find videos on pages</button>
+    </div>
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
