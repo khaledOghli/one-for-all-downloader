@@ -85,12 +85,14 @@ jobs:
       - if: runner.os == 'Linux'
         run: npm run app -- --target ${{ matrix.target }} --bundles deb
         working-directory: ui
+      # The AppImage leaves the helpers out: its packer rewrites every library it finds and
+      # fails on yt-dlp's own. The app downloads them on first start instead.
       - if: runner.os == 'Linux'
         continue-on-error: true
         env:
           APPIMAGE_EXTRACT_AND_RUN: "1"
           NO_STRIP: "true"
-        run: npm run app -- --target ${{ matrix.target }} --bundles appimage --verbose
+        run: npm run app -- --target ${{ matrix.target }} --bundles appimage --config tauri.appimage.conf.json
         working-directory: ui
       - name: Upload to the release
         if: always()
