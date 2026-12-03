@@ -99,33 +99,47 @@ App content (Policy, App content in the Play Console)
 - [ ] Notifications, boot completed, wake lock: no declaration, but keep them in the listing
       text ("tells you when a download is finished", "starts planned downloads").
 
-## Apple App Store: checklist
+## Apple App Store: where it stands (3 December 2026)
 
-Account
-- [ ] Apple Developer Program: 99 US dollars a year (an organisation needs a D-U-N-S number).
-- [ ] EU Digital Services Act: declare trader status; a trader must show an address, phone
-      and email on the App Store in the EU.
+App Store Connect: **One for All: Downloader** (Apple ID 6842326514, bundle `dev.oneforall.app`,
+SKU `oneforall-ios`), version 1.0. Decided: the full app with honest text; not offered in
+the EU (no trader declaration) or China mainland (needs government filings).
 
-The app
-- [x] Privacy manifests (`PrivacyInfo.xcprivacy`) for the app and the share extension: no
-      tracking, no collected data, and reasons for the APIs Apple asks about (UserDefaults
-      CA92.1 and 1C8F.1, file timestamps C617.1, system boot time 35F9.1).
-- [x] Export compliance: `ITSAppUsesNonExemptEncryption` is false (only standard HTTPS).
-- [x] Usage texts for Photos (adding and full access), background audio and processing,
-      each one used.
+Done
+- [x] Developer Program (team 63Q2PQM6WV, individual, renews October 2027).
+- [x] App record, name, subtitle "Save video, music & any file", category Utilities and
+      Productivity.
+- [x] Promotional text, description, keywords, support and marketing URLs, copyright.
+- [x] App Review notes with free test links, no sign-in, contact from the developer account.
+- [x] Price free; 147 countries (all but the 27 EU countries and China mainland).
+- [x] The app runs only code it shipped with: the daily engine update is gone from the
+      iPhone app (Guideline 2.5.2). Its engine is updated with each App Store version.
+- [x] Privacy manifests, `ITSAppUsesNonExemptEncryption` false, usage texts.
+- [x] Screenshots: `mobile/ios/shots.sh` makes them in the real app (6.9-inch iPhone and
+      13-inch iPad), with Blender's open movies and free files only.
+- [x] Build: `TEAM=<team id> mobile/ios/upload.sh` archives, signs and uploads.
+
+For the account holder to answer (statements Apple asks of you yourself)
+- [ ] App Information, Content Rights: "Yes, it contains, shows, or accesses third-party
+      content, and I have the necessary rights" (it opens pages and files from other sites,
+      like a browser).
+- [ ] App Information, Age Ratings: no violence, sexual content, gambling, drugs or medical
+      content; no user-generated content or chat; **Unrestricted Web Access: Yes** (it
+      saves from any address). Apple then gives the highest age rating.
+- [ ] App Privacy: "No, we do not collect data from this app". Privacy Policy URL:
+      `https://one-for-all-app.vercel.app/privacy`.
+- [ ] App Compliance, Digital Services Act: "not a trader".
+- [ ] Build: pick the uploaded build on the version page; encryption: none beyond HTTPS
+      (already answered in the app's Info.plist).
+- [ ] Add for Review, then Submit to App Review.
+
+Risk: Guideline 5.2.3 (saving media from third-party sources without authorization). If
+Apple refuses, the reply names the guideline; answer in App Review, or make a version for
+the store that saves files only.
+
+Later, before each update
 - [ ] Build with the current Xcode and iOS SDK (Apple raises the minimum each spring).
-- [ ] Your team under Signing for the app and the share extension; App Group and bundle id
-      in `mobile/ios/generate.py` if `dev.oneforall.app` is taken.
-
-App Store Connect
-- [ ] Name (30), subtitle (30), promotional text (170), description (4,000), keywords (100).
-- [ ] Screenshots: 6.9-inch iPhone (1320 × 2868) and 13-inch iPad (2064 × 2752).
-- [ ] Support URL and privacy policy URL: the pages above.
-- [ ] App Privacy: "Data Not Collected".
-- [ ] Age rating questionnaire. The app saves from any web address, so answer the question
-      about unrestricted web content with yes; that sets the highest age rating.
-- [ ] App Review information: a contact, and a note on how to test (a link that may be saved).
-- [ ] Price: free.
+- [ ] New screenshots with `mobile/ios/shots.sh` when the screens change.
 
 ## Outside the stores
 

@@ -13,3 +13,4 @@ node_modules
 !/site/downloads/.keep
 /site/.vercel
 /mobile/ios/-
+/mobile/ios/screenshots/

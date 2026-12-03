@@ -3,13 +3,11 @@ iOS starts no other programs, so there is no ffmpeg and no JavaScript program.
 Apple's engines do that work, reached through the built-in module `_ofa`."""
 
 import hashlib
-import io
 import json
 import os
 import sys
 import time
 import urllib.request
-import zipfile
 
 import functools
 
@@ -355,40 +353,6 @@ def download(spec):
             if any(t in failure for t in ("DRM", "Private", "ign in", "login", "country") + NETWORK):
                 break
     return {"error": failure}
-
-
-def refresh(spec):
-    """Sites change every week. Once a day a newer engine is fetched, checked against
-    the checksum PyPI publishes, and used from the next start on."""
-    import certifi
-    import ssl
-
-    from yt_dlp.version import __version__
-
-    home = spec["dir"]
-    tls = ssl.create_default_context(cafile=certifi.where())
-    with urllib.request.urlopen("https://pypi.org/pypi/yt-dlp/json", timeout=20, context=tls) as r:
-        about = json.load(r)
-    newest = about["info"]["version"]
-    number = lambda v: [int(x) for x in v.split(".") if x.isdigit()]
-    if number(newest) <= number(__version__):
-        return {"version": __version__, "new": False}
-    wheel = next(u for u in about["urls"] if u["packagetype"] == "bdist_wheel" and u["filename"].endswith("py3-none-any.whl"))
-    with urllib.request.urlopen(wheel["url"], timeout=60, context=tls) as r:
-        data = r.read(64 << 20)
-    if hashlib.sha256(data).hexdigest() != wheel["digests"]["sha256"]:
-        raise ValueError("The new engine does not match its checksum")
-    target = os.path.join(home, newest)
-    with zipfile.ZipFile(io.BytesIO(data)) as z:
-        for name in z.namelist():
-            if os.path.isabs(name) or ".." in name.split("/"):
-                raise ValueError("The new engine holds something unexpected")
-        z.extractall(target + ".part")
-    os.replace(target + ".part", target)
-    with open(os.path.join(home, "current.tmp"), "w") as f:
-        f.write(newest)
-    os.replace(os.path.join(home, "current.tmp"), os.path.join(home, "current"))
-    return {"version": newest, "new": True}
 
 
 def version(spec):

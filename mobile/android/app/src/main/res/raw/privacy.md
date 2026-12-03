@@ -16,11 +16,11 @@ convert stays on your own device. We do not run a server that sees your links or
   belong to.
 - **Pictures of videos.** Before you choose a quality, the app shows the site's own picture
   of the video, loaded from that site.
-- **Updates of the download engine.** Sites change often, so once a day the apps check for a
-  newer yt-dlp: the desktop and Android apps at GitHub, the iPhone app at PyPI (pypi.org).
-  The desktop app also downloads its helper programs from GitHub when they are missing. Every
-  download is checked against a published checksum. These requests contain no information
-  about you or your downloads.
+- **Updates of the download engine.** Sites change often, so once a day the desktop and
+  Android apps check GitHub for a newer yt-dlp. The desktop app also downloads its helper
+  programs from GitHub when they are missing. Every download is checked against a published
+  checksum. These requests contain no information about you or your downloads. The iPhone
+  app's engine is part of the app and is updated with it, through the App Store.
 
 - **Looking up a file's fingerprint, only when you tap it.** Every file downloaded from a link
   is checked on your device; the file is never uploaded. Under "Look it up on VirusTotal" the

@@ -2,17 +2,19 @@
 import hashlib, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 def i(n): return hashlib.sha256(n.encode()).hexdigest()[:24].upper()
-common = 'SWIFT_VERSION = 6.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor; SWIFT_APPROACHABLE_CONCURRENCY = YES; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = ""; MARKETING_VERSION = 0.1.0; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; SDKROOT = iphoneos; '
+common = 'SWIFT_VERSION = 6.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor; SWIFT_APPROACHABLE_CONCURRENCY = YES; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = ""; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; SDKROOT = iphoneos; '
 T = {
- "OneForAll": ("com.apple.product-type.application", "OneForAll.app", "wrapper.application", ["App", "Shared"], 'SWIFT_OBJC_BRIDGING_HEADER = App/Engine/Bridge.h; ENABLE_USER_SCRIPT_SANDBOXING = NO; FRAMEWORK_SEARCH_PATHS = "$(inherited) $(PROJECT_DIR)/Engine"; OTHER_LDFLAGS = "$(inherited) -framework JavaScriptCore"; PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app; INFOPLIST_FILE = App/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = "One for All"; CODE_SIGN_ENTITLEMENTS = App/App.entitlements; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";'),
+ "OneForAll": ("com.apple.product-type.application", "OneForAll.app", "wrapper.application", ["App", "Shared"], 'SWIFT_OBJC_BRIDGING_HEADER = App/Engine/Bridge.h; ENABLE_USER_SCRIPT_SANDBOXING = NO; FRAMEWORK_SEARCH_PATHS = "$(inherited) $(PROJECT_DIR)/Engine"; OTHER_LDFLAGS = "$(inherited) -framework JavaScriptCore"; PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app; INFOPLIST_FILE = App/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = "One for All"; CODE_SIGN_ENTITLEMENTS = App/App.entitlements; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";'),
  "Share": ("com.apple.product-type.app-extension", "Share.appex", "wrapper.app-extension", ["Share", "Shared"], 'PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.share; INFOPLIST_FILE = Share/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = "One for All"; CODE_SIGN_ENTITLEMENTS = Share/Share.entitlements; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";'),
  # LAME (LGPL) is a framework of its own, so that anyone can put another one in its place.
  "Lame": ("com.apple.product-type.framework", "Lame.framework", "wrapper.framework", ["lame"], 'PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.lame; GCC_WARN_INHIBIT_ALL_WARNINGS = YES; GCC_PREPROCESSOR_DEFINITIONS = "$(inherited) HAVE_CONFIG_H=1"; HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/../lame/include $(PROJECT_DIR)/../lame/src"; DYLIB_INSTALL_NAME_BASE = "@rpath"; INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks"; SKIP_INSTALL = YES; DEFINES_MODULE = NO; APPLICATION_EXTENSION_API_ONLY = YES; MARKETING_VERSION = 3.100;'),
  "Tests": ("com.apple.product-type.bundle.unit-test", "Tests.xctest", "wrapper.cfbundle", ["Tests"], 'PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.tests; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OneForAll.app/OneForAll"; BUNDLE_LOADER = "$(TEST_HOST)";'),
+ # App Store screenshots, driven through the real app: the Shots scheme.
+ "Shots": ("com.apple.product-type.bundle.ui-testing", "Shots.xctest", "wrapper.cfbundle", ["Shots"], 'PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.shots; TEST_TARGET_NAME = OneForAll; SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;'),
 }
 o = []
 def add(id, body): o.append(f"\t\t{id} = {{{body}}};")
-for f in ("App", "Share", "Shared", "Tests", "lame"):
+for f in ("App", "Share", "Shared", "Tests", "Shots", "lame"):
     skip = {"App": ("OneForAll", "Info.plist, python/engine.py"), "Share": ("Share", "Info.plist")}.get(f)
     ex = f'exceptions = ({i("ex"+f)},); ' if skip else ""
     add(i("g" + f), f'isa = PBXFileSystemSynchronizedRootGroup; {ex}{'name = lame; path = ../lame/src' if f == "lame" else f"path = {f}"}; sourceTree = "<group>"; ')
@@ -23,7 +25,7 @@ for n, (kind, product, ft, folders, extra) in T.items():
         files = i("bfpy") + "," + i("bflame") + "," if ph == "f" and n == "OneForAll" else ""
         add(i(ph + n), f'isa = {isa}; buildActionMask = 2147483647; files = ({files}); runOnlyForDeploymentPostprocessing = 0; ')
     phases = [i("s" + n), i("f" + n), i("r" + n)] + ([i("embedpy"), i("python"), i("embed")] if n == "OneForAll" else [])
-    deps = {"OneForAll": ["Share", "Lame"], "Tests": ["OneForAll"]}.get(n, [])
+    deps = {"OneForAll": ["Share", "Lame"], "Tests": ["OneForAll"], "Shots": ["OneForAll"]}.get(n, [])
     for d in deps:
         add(i("x" + n + d), f'isa = PBXContainerItemProxy; containerPortal = {i("project")}; proxyType = 1; remoteGlobalIDString = {i("t"+d)}; remoteInfo = {d}; ')
         add(i("d" + n + d), f'isa = PBXTargetDependency; target = {i("t"+d)}; targetProxy = {i("x"+n+d)}; ')
@@ -53,7 +55,7 @@ install_python Engine/Python.xcframework
 quoted = script.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 add(i("python"), f'isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (); inputPaths = (); outputPaths = (); name = "Install Python"; runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/bash; shellScript = "{quoted}"; ')
 add(i("products"), f'isa = PBXGroup; children = ({",".join(i("p"+n) for n in T)},); name = Products; sourceTree = "<group>"; ')
-add(i("root"), f'isa = PBXGroup; children = ({",".join(i("g"+f) for f in ("App","Share","Shared","Tests","lame"))},{i("pyfw")},{i("products")},); sourceTree = "<group>"; ')
+add(i("root"), f'isa = PBXGroup; children = ({",".join(i("g"+f) for f in ("App","Share","Shared","Tests","Shots","lame"))},{i("pyfw")},{i("products")},); sourceTree = "<group>"; ')
 for c in ("Debug", "Release"): add(i("cp" + c), f'isa = XCBuildConfiguration; buildSettings = {{ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; }}; name = {c}; ')
 add(i("lp"), f'isa = XCConfigurationList; buildConfigurations = ({i("cpDebug")},{i("cpRelease")},); defaultConfigurationName = Release; ')
 groups = " ".join(f'{i("t"+n)} = {{SystemCapabilities = {{com.apple.ApplicationGroups.iOS = {{enabled = 1; }}; }}; }};' for n in ("OneForAll", "Share"))
@@ -64,3 +66,7 @@ ref = lambda n: f'<BuildableReference BuildableIdentifier="primary" BlueprintIde
 open("OneForAll.xcodeproj/xcshareddata/xcschemes/OneForAll.xcscheme", "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
 <Scheme LastUpgradeVersion="2600" version="1.7"><BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES"><BuildActionEntries><BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">{ref("OneForAll")}</BuildActionEntry></BuildActionEntries></BuildAction>
 <TestAction buildConfiguration="Debug"><Testables><TestableReference skipped="NO">{ref("Tests")}</TestableReference></Testables></TestAction><LaunchAction buildConfiguration="Debug"><BuildableProductRunnable>{ref("OneForAll")}</BuildableProductRunnable></LaunchAction><ArchiveAction buildConfiguration="Release"></ArchiveAction></Scheme>''')
+# Release, like the App Store build, so the screenshots show what people get.
+open("OneForAll.xcodeproj/xcshareddata/xcschemes/Shots.xcscheme", "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
+<Scheme LastUpgradeVersion="2600" version="1.7"><BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES"><BuildActionEntries><BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="NO">{ref("OneForAll")}</BuildActionEntry></BuildActionEntries></BuildAction>
+<TestAction buildConfiguration="Release"><Testables><TestableReference skipped="NO">{ref("Shots")}</TestableReference></Testables></TestAction><LaunchAction buildConfiguration="Release"><BuildableProductRunnable>{ref("OneForAll")}</BuildableProductRunnable></LaunchAction></Scheme>''')

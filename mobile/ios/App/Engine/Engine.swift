@@ -107,12 +107,8 @@ nonisolated final class Engine: Sendable {
         setenv("OFA_DATA", Self.home.path(percentEncoded: false), 1)
         setenv("TMPDIR", URL.temporaryDirectory.path(percentEncoded: false), 1)
         let bundle = Bundle.main.bundleURL
-        var paths = [bundle.appending(path: "python-app")]
-        if let newer = try? String(contentsOf: Self.home.appending(path: "current"), encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines) {
-            let folder = Self.home.appending(path: newer)
-            if fm.fileExists(atPath: folder.appending(path: "yt_dlp").path(percentEncoded: false)) { paths.append(folder) }
-        }
-        paths.append(bundle.appending(path: "app_packages"))
+        // Only code that came with the app runs: the engine is updated with the app (App Review 2.5.2).
+        let paths = [bundle.appending(path: "python-app"), bundle.appending(path: "app_packages")]
         let host = OFAHost(
             emit: { text in Engine.shared.received(String(cString: text!)) },
             javascript: { code in strdup(Engine.run(javascript: String(cString: code!))) },

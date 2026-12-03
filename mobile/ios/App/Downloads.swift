@@ -134,10 +134,7 @@ final class Downloads {
         wifi = shelf.wifi
         tidyInbox()
         Task { for await r in Engine.shared.reports { received(r) } }
-        Task {
-            version = await Engine.shared.call("version", [:]).version ?? ""
-            await refresh()
-        }
+        Task { version = await Engine.shared.call("version", [:]).version ?? "" }
         #if DEBUG
         // So that a simulator can be without Wi-Fi for some seconds: -metered 20
         // And so that the connection goes away for 20 seconds, some seconds after starting: -offline 15
@@ -850,11 +847,4 @@ final class Downloads {
         arrange()
     }
 
-    /// Sites change every week, so once a day a newer engine is looked for.
-    private func refresh() async {
-        let last = UserDefaults.standard.double(forKey: "checked")
-        guard Date.now.timeIntervalSince1970 - last > 86_400 else { return }
-        let a = await Engine.shared.call("refresh", ["dir": Engine.home.path(percentEncoded: false)])
-        if a.error == nil { UserDefaults.standard.set(Date.now.timeIntervalSince1970, forKey: "checked") } else { log.info("no update: \(a.error ?? "", privacy: .public)") }
-    }
 }
