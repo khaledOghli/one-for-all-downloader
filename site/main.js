@@ -52,9 +52,9 @@
     }
   }
 
-  // Second choices inside a card: Intel Macs, older Android phones.
-  const also = { macIntel: "Mac with an Intel chip?", androidOld: "Older phone? Get the version for" };
-  const alsoLink = { macIntel: "Get the Intel version", androidOld: "phones from before 2017" };
+  // Second choices inside a card: Intel Macs, older Android phones, the Linux .deb.
+  const also = { macIntel: "Mac with an Intel chip?", androidOld: "Older phone? Get the version for", linuxDeb: "Ubuntu, Debian or Mint? The" };
+  const alsoLink = { macIntel: "Get the Intel version", androidOld: "phones from before 2017", linuxDeb: ".deb package" };
   for (const el of document.querySelectorAll("[data-also]")) {
     const entry = d[el.dataset.also];
     if (!entry?.file) {

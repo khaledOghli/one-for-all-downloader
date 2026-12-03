@@ -44,9 +44,10 @@ Installers live in the GitHub release, under fixed names, and the site links to
 
 - Built by `.github/workflows/release.yml` when a tag such as `v0.2.0` is pushed (or by hand:
   `gh workflow run Build -f tag=v0.2.0`): `OneForAll-Mac-AppleChip.dmg`,
-  `OneForAll-Mac-Intel.dmg`, `OneForAll-Windows-setup.exe`, `OneForAll-Linux.deb`
-  (and `OneForAll-Linux.AppImage` once the AppImage step stops failing on GitHub's Linux
-  machines; the .deb is made first, so it is there either way).
+  `OneForAll-Mac-Intel.dmg`, `OneForAll-Windows-setup.exe`, `OneForAll-Linux.deb`,
+  `OneForAll-Linux.AppImage`. The AppImage leaves out the helpers (its packer cannot handle
+  yt-dlp's own libraries); the app downloads them on first start. To rebuild one system:
+  `gh workflow run Build -f tag=v0.1.0 -f only=Linux`.
 - Uploaded by hand (`gh release upload`): `OneForAll-Android.apk`,
   `OneForAll-Android-older.apk`, `OneForAll-browser-extension.zip`.
 

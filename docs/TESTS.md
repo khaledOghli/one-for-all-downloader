@@ -284,3 +284,16 @@ answered the desktop and web app, which called itself Chrome without behaving li
 to a file is now asked for as `OneForAll/0.1.0`, as the Android app already did; files found
 inside a page still go out as that page's browser. Both servers now answer, and six others
 (Blender, F-Droid, 7-Zip, EICAR, GitHub releases, archive.org) still do.
+
+## Installers (3 December 2026)
+
+Built on GitHub by `.github/workflows/release.yml` and attached to release v0.1.0:
+Mac Apple chip and Intel (`.dmg`), Windows (`-setup.exe`), Linux (`.deb` and `.AppImage`).
+Each build ran the Rust tests first; all passed. Every website download link answers with the
+full file (checked by size). The Linux AppImage was looked inside (app, licenses, launcher, no
+helpers). None of the Windows or Linux installers has been opened on a real Windows or Linux
+computer yet: do that before telling people they work.
+
+The AppImage first failed: linuxdeploy rewrites every library it finds and stopped at
+yt-dlp's own `libreadline` (it wants `libtinfo.so.5`, gone from Ubuntu 24.04). It now leaves
+the helpers out, and the app downloads them on first start.

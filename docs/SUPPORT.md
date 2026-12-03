@@ -22,9 +22,12 @@
 
 ### Linux
 
-1. Open `OneForAll-Linux.deb` with Software Install (Ubuntu, Debian, Mint and others that use
-   .deb packages), or run `sudo apt install ./OneForAll-Linux.deb` in a terminal.
-2. One for All is then in your list of apps.
+- **Any distribution, AppImage:** make the file runnable (right-click, Properties,
+  Permissions, Allow executing, or `chmod +x OneForAll-Linux.AppImage`), then open it. The first
+  start takes about a minute: it downloads the video and sound helpers once.
+- **Ubuntu, Debian, Mint, .deb:** open `OneForAll-Linux.deb` with Software Install, or run
+  `sudo apt install ./OneForAll-Linux.deb`. The helpers come with it. One for All is then in
+  your list of apps.
 
 ### Android
 
