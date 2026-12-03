@@ -48,6 +48,11 @@ cd "$PROJECT_DIR"
 mkdir -p "$CODESIGNING_FOLDER_PATH/python-app"
 cp App/python/engine.py "$CODESIGNING_FOLDER_PATH/python-app/"
 cp -R Engine/app_packages "$CODESIGNING_FOLDER_PATH/"
+# OpenSSL inside _ssl and _hashlib needs a privacy manifest (App Store rule ITMS-91061);
+# install_python moves <module>.xcprivacy into the module's framework.
+for d in Engine/Python.xcframework/*/lib-*/python3.*/lib-dynload; do
+  for m in _ssl _hashlib; do cp OpenSSL.xcprivacy "$d/$m.xcprivacy"; done
+done
 . Engine/Python.xcframework/build/utils.sh
 export EXPANDED_CODE_SIGN_IDENTITY="${EXPANDED_CODE_SIGN_IDENTITY:--}"
 install_python Engine/Python.xcframework
