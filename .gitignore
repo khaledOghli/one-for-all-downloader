@@ -14,3 +14,4 @@ node_modules
 /site/.vercel
 /mobile/ios/-
 /mobile/ios/screenshots/
+/mobile/ios/previews/

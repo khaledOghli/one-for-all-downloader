@@ -119,6 +119,9 @@ Done
       13-inch iPad, plus 6.3-inch copies, the size App Store Connect requires), with
       Blender's open movies and free files only. Five per device are uploaded.
 - [x] Product page header (5244 x 2950): drawn from `mobile/ios/store-header.svg`.
+- [x] App previews (22 s, real app, silent stereo track): `mobile/ios/record.sh` records the
+      screenshot test on both simulators, `mobile/ios/preview.sh` cuts them to 886 x 1920
+      (iPhone) and 1200 x 1600 (iPad).
 - [x] Build 202612030736 uploaded with `TEAM=<team id> mobile/ios/upload.sh` and picked
       on the version page. iPad needs all four orientations or the upload is refused.
 - [x] App Privacy: Privacy Policy URL `https://one-for-all-app.vercel.app/privacy`.
@@ -127,7 +130,9 @@ Done
 - [x] Age rating: 16+ (Brazil and Korea show their own equivalents), from Unrestricted
       Web Access; everything else none.
 - [x] App Privacy published: Data Not Collected.
-- [x] Submitted to App Review on 3 December 2026; status Waiting for Review. Released
+- [x] Submitted to App Review on 3 December 2026. Build 202612030736 came back as Invalid
+      Binary (ITMS-91061: no privacy manifest in `_ssl` and `_hashlib`, which contain OpenSSL);
+      fixed with `mobile/ios/OpenSSL.xcprivacy`, build 202612030835 resubmitted. Released
       automatically when approved. Apple says a review takes up to 48 hours.
 
 Note: a failed save on App Information ("English (U.S.) could not be deleted") cleared the
