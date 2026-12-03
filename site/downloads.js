@@ -17,8 +17,7 @@ window.OFA = {
     linuxDeb: { file: REL + "OneForAll-Linux.deb", size: "214 MB" },
     android: { file: REL + "OneForAll-Android.apk", size: "65 MB", needs: "Android 7 or newer" },
     androidOld: { file: REL + "OneForAll-Android-older.apk", size: "58 MB", needs: "phones from before about 2017" },
-    // No App Store version: the iPhone uses the computer app from Safari.
-    iphone: { file: null, page: "support.html#iphone", label: "Use it on iPhone", meta: "Runs in Safari, from One for All on your computer", needs: "iPhone and iPad, through Safari" },
+    iphone: { file: null, size: "", needs: "iPhone and iPad, iOS 17 or newer" },
     extension: { file: REL + "OneForAll-browser-extension.zip", size: "15 kB", needs: "For Chrome, Edge, Brave and Firefox on a computer" },
   },
 };

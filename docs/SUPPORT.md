@@ -51,9 +51,8 @@
 
 ### iPhone and iPad {#iphone}
 
-The App Store does not accept downloaders like this one, so there is no iPhone app to install
-yet. You can use the app from Safari meanwhile: on your computer, open One for All, then
-Settings, Phone, and scan the code with the iPhone.
+Coming soon. The iPhone version is not ready to download yet; it will be on the download page
+as soon as it is.
 
 ## Using it
 

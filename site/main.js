@@ -38,12 +38,6 @@
         s.textContent = `${entry.size} · version ${cfg.version}`;
         el.append(s);
       }
-    } else if (entry?.page) {
-      const a = document.createElement("a");
-      a.className = key === os ? "button primary" : "button";
-      a.href = entry.page;
-      a.textContent = entry.label;
-      el.append(a);
     } else {
       const s = document.createElement("span");
       s.className = "soon";
@@ -86,13 +80,9 @@
     main.setAttribute("download", fileName(mine.file));
     label.textContent = `Download for ${names[os]}`;
     meta.textContent = `Free · ${mine.size} · version ${cfg.version}`;
-  } else if (mine?.page) {
-    main.href = mine.page;
-    label.textContent = mine.label;
-    meta.textContent = mine.meta ?? "";
   } else if (os) {
-    label.textContent = `See what runs on ${names[os]}`;
-    meta.textContent = `${names[os]} version coming soon`;
+    label.textContent = `Coming soon for ${names[os]}`;
+    meta.textContent = "See every system below";
   } else {
     label.textContent = "Choose your system";
   }
