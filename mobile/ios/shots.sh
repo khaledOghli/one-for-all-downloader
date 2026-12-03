@@ -1,6 +1,7 @@
 #!/bin/bash
 # App Store screenshots: runs Shots/StoreShots.swift on a 6.9-inch iPhone and a 13-inch iPad
-# (simulators of their own, created if missing) and puts the pictures in ./screenshots.
+# (simulators of their own, created if missing) and puts the pictures in ./screenshots,
+# plus 6.3-inch copies of the iPhone ones.
 set -euo pipefail
 cd "$(dirname "$0")"
 out="$PWD/screenshots"; work="${TMPDIR:-/tmp}/ofa-shots"
@@ -30,4 +31,6 @@ for test in json.load(open(os.path.join(src, "manifest.json"))):
 PY
   xcrun simctl status_bar "$id" clear
 done
+# App Store Connect asks for the 6.3-inch size (1206 x 2622); it has the 6.9-inch shape, so scale.
+for f in "$out"/iphone-6.9-*.png; do sips -z 2622 1206 "$f" --out "${f/iphone-6.9-/iphone-6.3-}" >/dev/null; done
 ls -1 "$out"

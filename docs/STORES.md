@@ -116,8 +116,12 @@ Done
       iPhone app (Guideline 2.5.2). Its engine is updated with each App Store version.
 - [x] Privacy manifests, `ITSAppUsesNonExemptEncryption` false, usage texts.
 - [x] Screenshots: `mobile/ios/shots.sh` makes them in the real app (6.9-inch iPhone and
-      13-inch iPad), with Blender's open movies and free files only.
-- [x] Build: `TEAM=<team id> mobile/ios/upload.sh` archives, signs and uploads.
+      13-inch iPad, plus 6.3-inch copies, the size App Store Connect requires), with
+      Blender's open movies and free files only. Five per device are uploaded.
+- [x] Product page header (5244 x 2950): drawn from `mobile/ios/store-header.svg`.
+- [x] Build 202612030736 uploaded with `TEAM=<team id> mobile/ios/upload.sh` and picked
+      on the version page. iPad needs all four orientations or the upload is refused.
+- [x] App Privacy: Privacy Policy URL `https://one-for-all-app.vercel.app/privacy`.
 
 For the account holder to answer (statements Apple asks of you yourself)
 - [ ] App Information, Content Rights: "Yes, it contains, shows, or accesses third-party
@@ -126,12 +130,10 @@ For the account holder to answer (statements Apple asks of you yourself)
 - [ ] App Information, Age Ratings: no violence, sexual content, gambling, drugs or medical
       content; no user-generated content or chat; **Unrestricted Web Access: Yes** (it
       saves from any address). Apple then gives the highest age rating.
-- [ ] App Privacy: "No, we do not collect data from this app". Privacy Policy URL:
-      `https://one-for-all-app.vercel.app/privacy`.
-- [ ] App Compliance, Digital Services Act: "not a trader".
-- [ ] Build: pick the uploaded build on the version page; encryption: none beyond HTTPS
-      (already answered in the app's Info.plist).
-- [ ] Add for Review, then Submit to App Review.
+- [ ] App Privacy: Get Started, "No, we do not collect data from this app", Save, Publish.
+- [ ] Add for Review, then Submit to App Review. (Apple's check on 3 December listed only
+      the three items above as missing. The EU is not offered, so no trader statement is
+      needed; encryption is answered in the app's Info.plist.)
 
 Risk: Guideline 5.2.3 (saving media from third-party sources without authorization). If
 Apple refuses, the reply names the guideline; answer in App Review, or make a version for
