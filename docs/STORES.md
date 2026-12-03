@@ -99,7 +99,7 @@ App content (Policy, App content in the Play Console)
 - [ ] Notifications, boot completed, wake lock: no declaration, but keep them in the listing
       text ("tells you when a download is finished", "starts planned downloads").
 
-## Apple App Store: where it stands (3 December 2026)
+## Apple App Store: where it stands (3 December 2026, in review)
 
 App Store Connect: **One for All: Downloader** (Apple ID 6842326514, bundle `dev.oneforall.app`,
 SKU `oneforall-ios`), version 1.0. Decided: the full app with honest text; not offered in
@@ -123,17 +123,16 @@ Done
       on the version page. iPad needs all four orientations or the upload is refused.
 - [x] App Privacy: Privacy Policy URL `https://one-for-all-app.vercel.app/privacy`.
 
-For the account holder to answer (statements Apple asks of you yourself)
-- [ ] App Information, Content Rights: "Yes, it contains, shows, or accesses third-party
-      content, and I have the necessary rights" (it opens pages and files from other sites,
-      like a browser).
-- [ ] App Information, Age Ratings: no violence, sexual content, gambling, drugs or medical
-      content; no user-generated content or chat; **Unrestricted Web Access: Yes** (it
-      saves from any address). Apple then gives the highest age rating.
-- [ ] App Privacy: Get Started, "No, we do not collect data from this app", Save, Publish.
-- [ ] Add for Review, then Submit to App Review. (Apple's check on 3 December listed only
-      the three items above as missing. The EU is not offered, so no trader statement is
-      needed; encryption is answered in the app's Info.plist.)
+- [x] Content Rights: has the necessary rights to its third-party content.
+- [x] Age rating: 16+ (Brazil and Korea show their own equivalents), from Unrestricted
+      Web Access; everything else none.
+- [x] App Privacy published: Data Not Collected.
+- [x] Submitted to App Review on 3 December 2026; status Waiting for Review. Released
+      automatically when approved. Apple says a review takes up to 48 hours.
+
+Note: a failed save on App Information ("English (U.S.) could not be deleted") cleared the
+categories once; after any error there, reload the page and check Category is still
+Utilities / Productivity.
 
 Risk: Guideline 5.2.3 (saving media from third-party sources without authorization). If
 Apple refuses, the reply names the guideline; answer in App Review, or make a version for
