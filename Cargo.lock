@@ -3398,7 +3398,7 @@ dependencies = [
 
 [[package]]
 name = "ofa-core"
-version = "0.1.0"
+version = "1.1.0"
 dependencies = [
  "axum",
  "chrono",
@@ -3426,7 +3426,7 @@ dependencies = [
 
 [[package]]
 name = "ofa-desktop"
-version = "0.1.0"
+version = "1.1.0"
 dependencies = [
  "keepawake",
  "objc2-app-kit",
@@ -3453,7 +3453,7 @@ dependencies = [
 
 [[package]]
 name = "ofa-server"
-version = "0.1.0"
+version = "1.1.0"
 dependencies = [
  "anyhow",
  "axum",
