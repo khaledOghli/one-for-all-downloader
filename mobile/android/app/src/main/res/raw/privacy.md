@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last changed: 2 December 2026. This policy covers One for All on Mac, Windows and Linux,
+Last changed: 8 December 2026. This policy covers One for All on Mac, Windows and Linux,
 its web version, its browser extension, and its iPhone and Android apps.
 
 ## In short
@@ -21,6 +21,9 @@ convert stays on your own device. We do not run a server that sees your links or
   The desktop app also downloads its helper programs from GitHub when they are missing. Every
   download is checked against a published checksum. These requests contain no information
   about you or your downloads.
+- **Newer versions of the app.** Once a day the apps read one small file on the One for All
+  website that names the newest version, and offer it when there is one. Nothing about you
+  is sent.
 
 - **Looking up a file's fingerprint, only when you tap it.** Every file downloaded from a link
   is checked on your device; the file is never uploaded. Under "Look it up on VirusTotal" the

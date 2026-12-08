@@ -19,6 +19,7 @@ struct OneForAllApp: App {
                     if now == .active {
                         model.catchUp()
                         Task { await model.lookAtPasteboard() }
+                        Task { await Newer.shared.look() }
                     } else if now == .background { model.left() }
                 }
         }
@@ -69,6 +70,7 @@ struct Home: View {
                     }
                     .buttonStyle(.plain)
                     if model.offer { Copied(model: model) { look($0) } }
+                    if let newer = Newer.shared.offer { NewerRow(offer: newer) }
                     if model.paused || model.jobs.contains(where: \.active) {
                         HStack {
                             Text(model.paused ? "Paused" : waiting).foregroundStyle(Color.quiet)
@@ -166,6 +168,22 @@ struct Home: View {
 }
 
 /// Apple's own button, so that the app reads nothing before it is pressed.
+/// A newer version is on the website.
+struct NewerRow: View {
+    let offer: Newer.Offer
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Label("Version \(offer.version) is out", systemImage: "arrow.down.app")
+            Spacer()
+            Button("Get it") { openURL(offer.page) }.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).tint(Color.stored)
+            Button { Newer.shared.later() } label: { Image(systemName: "xmark").font(.footnote.weight(.semibold)).frame(minWidth: 44, minHeight: 44) }.buttonStyle(.plain).foregroundStyle(Color.quiet).accessibilityLabel("Later")
+        }
+        .padding(.leading, 16).padding(.trailing, 4).frame(minHeight: 54).card()
+    }
+}
+
 struct Copied: View {
     let model: Downloads
     let take: (String) -> Void

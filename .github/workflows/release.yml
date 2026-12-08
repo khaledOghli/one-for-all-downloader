@@ -1,5 +1,5 @@
-# Tests every change, and builds free installers for every system when a
-# version tag such as v0.1.0 is pushed. They land in a draft release.
+# Tests every change, and builds the Mac, Windows and Linux installers when a version tag
+# such as v1.1.0 is pushed (release.sh does that). They land in the draft release.
 name: Build
 
 on:
@@ -102,7 +102,10 @@ jobs:
           TAG: ${{ inputs.tag || github.ref_name }}
         # Fixed names, so the website's links never change between versions.
         run: |
-          gh release create "$TAG" --draft --generate-notes || true
+          # release.sh makes the draft first. A draft has no tag yet, so look for it by name:
+          # creating one in each job would leave a pile of empty drafts.
+          have=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate -q ".[] | select(.tag_name == \"$TAG\") | .id" | head -1)
+          [ -n "$have" ] || gh release create "$TAG" --draft --generate-notes || true
           mkdir -p out
           b=target/${{ matrix.target }}/release/bundle
           name() { for f in "$@"; do if [ -f "$f" ]; then cp "$f" "out/$OUT"; fi; done; }

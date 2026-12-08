@@ -47,6 +47,23 @@ async fn info(s: App<'_>, shown: State<'_, Shown>) -> Reply<serde_json::Value> {
     Ok(serde_json::json!({ "version": env!("CARGO_PKG_VERSION"), "hosted": null, "browsers": BROWSERS, "desktop": true, "gpu": s.gpu().await }))
 }
 
+/// A newer version on the website, looked for when the window opens and then once a day.
+#[tauri::command]
+async fn newer() -> Option<ofa_core::latest::Latest> {
+    ofa_core::latest::newer_than(env!("CARGO_PKG_VERSION")).await
+}
+
+/// Opens the website's download page in the browser; nothing else may be opened this way.
+#[tauri::command]
+fn open_site(app: tauri::AppHandle, url: String) -> Reply<()> {
+    if !url.starts_with("https://one-for-all-app.vercel.app/") {
+        return Err(CommandError { code: ErrorCode::Unknown, message: "Only the One for All website opens here.".into() });
+    }
+    app.opener()
+        .open_url(url, None::<&str>)
+        .map_err(|e| CommandError { code: ErrorCode::Unknown, message: format!("The browser could not be opened: {e}") })
+}
+
 #[tauri::command]
 async fn resolve(s: App<'_>, input: String, whole_page: bool, search_on: Option<String>) -> Reply<Resolved> {
     s.resolve(&input, whole_page, search_on.as_deref()).await.map_err(explain(&s))
@@ -327,6 +344,8 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             info,
+            newer,
+            open_site,
             resolve,
             jobs,
             add,

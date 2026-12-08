@@ -37,6 +37,8 @@ class AppState {
   links = $state<string | null>(null);
   view = $state<View>(viewFromHash());
   toast = $state<{ text: string; error: boolean } | null>(null);
+  /** A newer version on the website, until it is put off. */
+  newer = $state<{ version: string; page: string } | null>(null);
   failure = $state<string | null>(null);
 
   list = $derived(Object.values(this.jobs).sort((a, b) => b.createdAt - a.createdAt || a.id.localeCompare(b.id)));
@@ -89,6 +91,11 @@ class AppState {
     bridge.desktop?.onCountdown((n) => (this.countdown = n));
     bridge.desktop?.onSettings(() => void bridge.settings().then((s) => (this.settings = s)));
     void bridge.desktop?.whenDone().then((w) => (this.whenDone = w), () => {});
+    if (bridge.desktop) {
+      const look = () => void bridge.desktop!.newer().then((n) => (this.newer = n && localStorage.getItem("later") !== n.version ? n : null), () => {});
+      look();
+      setInterval(look, 24 * 3600_000);
+    }
     setInterval(() => (this.now = Date.now()), 30_000);
     if (shared) this.lookUp(shared);
     if (!this.info?.hosted) void bridge.follows().then((f) => (this.follows = f), () => {});

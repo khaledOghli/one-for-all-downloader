@@ -77,6 +77,7 @@ class MainActivity : ComponentActivity() {
         // Ready by the time the first link is pasted.
         thread { runCatching { Engine.prepare(applicationContext) } }
         Queue.start()
+        Newer.look(applicationContext)
         setContent { Look { Screen() } }
     }
 
@@ -201,6 +202,15 @@ class MainActivity : ComponentActivity() {
                             Text("Copied: ${hostOf(url)}", Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSecondaryContainer)
                             TextButton({ Clip.offer = null }) { Text("Hide", color = MaterialTheme.colorScheme.onSurfaceVariant) }
                             TextButton({ choosing = url; Clip.offer = null }) { Text("Download", color = MaterialTheme.colorScheme.secondary) }
+                        }
+                    }
+                }
+                Newer.offer?.let { (version, page) ->
+                    item {
+                        Row(Modifier.fillMaxWidth().card().padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text("Version $version is out", Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            TextButton({ Newer.later(this@MainActivity) }) { Text("Later", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                            TextButton({ runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(page))) } }) { Text("Get it", color = MaterialTheme.colorScheme.secondary) }
                         }
                     }
                 }

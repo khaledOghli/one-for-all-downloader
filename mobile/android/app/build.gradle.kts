@@ -17,9 +17,11 @@ android {
         applicationId = "dev.oneforall.app"
         minSdk = 24
         targetSdk = 36
-        // Google Play wants a higher number with every upload: -PversionCode=2, 3, ...
-        versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 1
-        versionName = "1.0"
+        // One version for every system, in VERSION at the top of the repository. 1.2.3 is
+        // number 10203, so each release installs over the one before.
+        val release = rootProject.file("../../VERSION").readText().trim()
+        versionName = release
+        versionCode = release.split('.').map { it.toInt() }.let { (it.getOrElse(0) { 0 } * 100 + it.getOrElse(1) { 0 }) * 100 + it.getOrElse(2) { 0 } }
         // -Pplay builds the Google Play version: Play does not allow an app to fetch new code
         // itself, so its engine is updated with each app update instead of once a day.
         buildConfigField("boolean", "PLAY", "${play}")

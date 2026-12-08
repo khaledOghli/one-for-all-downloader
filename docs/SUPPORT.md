@@ -49,24 +49,6 @@
    `manifest.json` in the folder.
 4. The button needs the desktop app installed on the same computer.
 
-### iPhone and iPad {#iphone}
-
-One for All is not in the App Store: Apple does not allow an app that saves videos from sites
-like this one does. It installs with AltStore (or SideStore), which signs it with your own free
-Apple Account. This needs a Mac or a Windows computer the first time.
-
-1. On the computer, install AltServer from altstore.io and open it.
-2. Connect the iPhone with a cable and tap Trust. On the iPhone, turn on Settings, Privacy &
-   Security, Developer Mode, and restart when it asks.
-3. In AltServer, choose Install AltStore and your iPhone, and sign in with your Apple Account.
-   Then on the iPhone: Settings, General, VPN & Device Management, your Apple Account, Trust.
-4. On the iPhone, open this site in Safari and press Add to AltStore. One for All appears in
-   AltStore: press Free to install it. New versions show up there too.
-   (SideStore, or by hand: download `OneForAll-iPhone.ipa` and open it in the app.)
-5. With a free Apple Account, apps installed this way work for 7 days at a time. AltStore
-   renews them by itself when the iPhone and the computer with AltServer are on the same Wi-Fi,
-   or press Refresh All in AltStore.
-
 ## Using it
 
 - **Saving something:** copy the link, paste it into One for All, choose video, sound or file,

@@ -118,8 +118,9 @@ after changing `docs/PRIVACY.md`, `TERMS.md` or `SUPPORT.md`). Stores: [docs/STO
 [How it works](docs/ARCHITECTURE.md), [what was tested](docs/TESTS.md),
 [what we learned from SnapDownloader](docs/ANALYSIS.md).
 
-Free: MIT license, no account, no ads, no tracking, no limits. Pushing a tag such as
-`v0.1.0` to GitHub builds free installers for macOS (both chips), Windows and Linux
-(`.github/workflows/release.yml`).
+Free: MIT license, no account, no ads, no tracking, no limits.
+
+A new version of every app, on the website: `./release.sh 1.1.0` (`--try` to only build it).
+The apps see it within a day. How it works: [docs/STORES.md](docs/STORES.md).
 
 Save only what you have the right to keep.

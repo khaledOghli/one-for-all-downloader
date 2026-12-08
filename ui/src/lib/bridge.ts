@@ -70,6 +70,10 @@ export interface Bridge {
     setWhenDone(what: WhenDone): Promise<WhenDone>;
     startsWithComputer(): Promise<boolean>;
     setStartsWithComputer(on: boolean): Promise<boolean>;
+    /** A newer version on the website, or null. */
+    newer(): Promise<{ version: string; page: string } | null>;
+    /** Opens a page of the website in the browser. */
+    openSite(url: string): Promise<void>;
     /** A link from a browser; looked up at once if that is safe. */
     onLink(handler: (link: { url: string; look: boolean }) => void): void;
     onCountdown(handler: (seconds: number) => void): void;
@@ -228,6 +232,8 @@ async function tauri(): Promise<Bridge> {
       setWhenDone: (what) => call("set_when_done", { what }),
       startsWithComputer: () => call("starts_with_computer"),
       setStartsWithComputer: (on) => call("set_starts_with_computer", { on }),
+      newer: () => call("newer"),
+      openSite: (url) => call("open_site", { url }),
       onLink(handler) {
         void listen<{ url: string; look: boolean }>("ofa-link", (e) => {
           handler(e.payload);

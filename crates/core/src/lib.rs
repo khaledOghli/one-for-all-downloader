@@ -9,6 +9,7 @@ pub mod error;
 pub mod folders;
 pub mod gallery;
 pub mod items;
+pub mod latest;
 pub mod model;
 pub mod net;
 pub mod paths;

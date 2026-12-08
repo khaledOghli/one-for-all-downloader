@@ -22,9 +22,12 @@ app left both stores the next day:
 - **Kept:** the website downloads (Android APK, desktop) and the browser extension.
 - **iPhone instead:** an AltStore source on the website (`site/altstore.json`). People install
   AltStore or SideStore once and get One for All and its updates from there; it is signed with
-  their own Apple Account, so our developer account is not involved. `mobile/ios/ipa.sh` builds
-  the .ipa, `mobile/ios/altsource.py` puts it into the source; the .ipa goes into the GitHub
-  release. This build updates its engine once a day again, like the Android app.
+  their own Apple Account, so our developer account is not involved. `./release.sh` builds
+  the .ipa (`mobile/ios/ipa.sh`), puts it into the source (`mobile/ios/altsource.py`) and into
+  the GitHub release. This build updates its engine once a day again, like the Android app.
+- **Not on the landing page (8 December 2026):** the iPhone card, button and help were taken off
+  the website; iPhone visitors are pointed at the computer and Android versions. The source
+  stays at `site/altstore.json`, unlisted, so whoever added it keeps getting updates.
 
 The sections below are the record of what was done for the stores.
 
@@ -63,17 +66,35 @@ from links could pass, but it would no longer be this app. The plan that works:
 no own domain). Vercel is connected to this GitHub repository and builds the `site` folder:
 every push to `main` updates the website by itself.
 
-Installers live in the GitHub release, under fixed names, and the site links to
-`releases/latest/download/<name>`, so a new release needs no change to the site:
+### A new version, for everyone: `./release.sh 1.1.0`
 
-- Built by `.github/workflows/release.yml` when a tag such as `v0.2.0` is pushed (or by hand:
-  `gh workflow run Build -f tag=v0.2.0`): `OneForAll-Mac-AppleChip.dmg`,
-  `OneForAll-Mac-Intel.dmg`, `OneForAll-Windows-setup.exe`, `OneForAll-Linux.deb`,
-  `OneForAll-Linux.AppImage`. The AppImage leaves out the helpers (its packer cannot handle
-  yt-dlp's own libraries); the app downloads them on first start. To rebuild one system:
-  `gh workflow run Build -f tag=v0.1.0 -f only=Linux`.
-- Uploaded by hand (`gh release upload`): `OneForAll-Android.apk`,
-  `OneForAll-Android-older.apk`, `OneForAll-browser-extension.zip`.
+One command on this Mac makes a new version of every app and puts it on the website:
+
+1. Writes the version into `VERSION` (the one number every app uses), the desktop app, the
+   extension and the Xcode project; commits it.
+2. Makes a draft GitHub release and pushes the tag `v1.1.0`: `.github/workflows/release.yml`
+   builds `OneForAll-Mac-AppleChip.dmg`, `OneForAll-Mac-Intel.dmg`,
+   `OneForAll-Windows-setup.exe`, `OneForAll-Linux.deb` and `OneForAll-Linux.AppImage` into it.
+3. Meanwhile, here: `OneForAll-Android.apk` (64-bit phones), `OneForAll-Android-older.apk`
+   (32-bit), `OneForAll-iPhone.ipa` (`mobile/ios/ipa.sh`) and
+   `OneForAll-browser-extension.zip`. The APKs keep this Mac's signing key, so updates install
+   over the version people have; the version code follows the version (1.2.3 is 10203).
+4. Publishes the release once all nine files are in it. The site links to
+   `releases/latest/download/<name>`, so every download button switches at that moment.
+5. Runs `site/release.py` (version, date and real sizes on the landing page, and
+   `site/latest.json`) and `mobile/ios/altsource.py` (the AltStore source), and pushes:
+   Vercel deploys, and the script waits until the website shows the new version.
+
+The apps read `latest.json` once a day and show "Version 1.1.0 is out" with a button to the
+download page (desktop, Android, iPhone; the Google Play build leaves this to Play). AltStore
+also offers the update by itself from the source. `./release.sh 1.1.0 --try` builds everything
+here and stops, with nothing pushed or published and every file as it was.
+
+If a computer installer fails on GitHub, the script stops before publishing and says which
+file is missing. Rebuild one system with `gh workflow run Build -f tag=v1.1.0 -f only=Linux`,
+then `gh release edit v1.1.0 --draft=false --latest` and `python3 site/release.py 1.1.0`.
+The AppImage leaves out the helpers (its packer cannot handle yt-dlp's own libraries); the app
+downloads them on first start.
 
 The free plan includes 100 GB of traffic a month for the pages; the installers come from
 GitHub, which does not count against it.

@@ -30,14 +30,7 @@
   for (const el of document.querySelectorAll("[data-act]")) {
     const key = el.dataset.act;
     const entry = d[key];
-    if (entry?.source) {
-      // iPhone: AltStore adds the source and installs from it; the .ipa is for SideStore and by hand.
-      const add = document.createElement("a");
-      add.className = key === os ? "button primary" : "button";
-      add.href = `altstore://source?url=${encodeURIComponent(entry.source)}`;
-      add.textContent = "Add to AltStore";
-      el.append(add, " ", link(entry, "Download the .ipa", false));
-    } else if (entry?.file) {
+    if (entry?.file) {
       el.append(link(entry, key === "extension" ? "Download the extension" : `Download for ${names[key]}`, key === os || (!os && key === "mac")));
       if (entry.size) {
         const s = document.createElement("span");
@@ -82,10 +75,10 @@
   const label = document.getElementById("main-label");
   const meta = document.getElementById("main-meta");
   const mine = os && d[os];
-  if (mine?.source) {
-    main.href = `altstore://source?url=${encodeURIComponent(mine.source)}`;
-    label.textContent = "Add to AltStore";
-    meta.textContent = `Free · version ${cfg.version} · needs AltStore, see below`;
+  if (os === "iphone") {
+    // There is no iPhone version on this site: point at the systems there are.
+    label.textContent = "Get it for your computer";
+    meta.textContent = "No iPhone version · Mac, Windows, Linux and Android below";
   } else if (mine?.file) {
     main.href = mine.file;
     main.setAttribute("download", fileName(mine.file));

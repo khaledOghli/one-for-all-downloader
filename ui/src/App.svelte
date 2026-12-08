@@ -66,6 +66,13 @@
 
   <div class="page">
     {#if !app.connected && !app.failure}<p class="offline" role="status">Reconnecting. Downloads keep running.</p>{/if}
+    {#if app.newer}
+      <p class="newer" role="status">
+        <span class="grow">Version {app.newer.version} is out.</span>
+        <button class="btn" onclick={() => { localStorage.setItem("later", app.newer!.version); app.newer = null; }}>Later</button>
+        <button class="btn go" onclick={() => void app.attempt(() => bridge.desktop!.openSite(app.newer!.page))}>Get it</button>
+      </p>
+    {/if}
     {#if app.unpaired}
       <main><div class="card stack"><h2>Connect this phone</h2><p>On your computer, open One for All, go to Settings, Phone, and press <strong>Show the code</strong>. Then point this phone’s camera at it.</p></div></main>
     {:else if app.failure}
@@ -115,9 +122,10 @@
   .dot.on { background: var(--stored); }
   .page { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px 36px; inline-size: 100%; max-inline-size: 960px; margin-inline: auto; padding: 28px clamp(16px, 3vw, 40px) 40px; }
   .split .page { max-inline-size: 1440px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
-  .split .offline { grid-column: 1 / -1; }
+  .split .offline, .split .newer { grid-column: 1 / -1; }
   aside { position: sticky; inset-block-start: 28px; max-block-size: calc(100dvh - 56px); overflow-y: auto; overscroll-behavior: contain; padding-inline-end: 4px; }
   .offline { background: var(--signal); color: var(--on-signal); padding: 8px 14px; border-radius: var(--r-s); font-weight: 600; }
+  .newer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); padding: 8px 8px 8px 14px; border-radius: var(--r-s); font-weight: 600; margin-block-end: 16px; }
   .install { padding-block-start: 12px; }
   .install:empty { display: none; }
   .note { padding-block-start: 16px; max-inline-size: 64ch; }
