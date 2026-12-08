@@ -3,6 +3,12 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val play = findProperty("play") != null
+// The Play upload key lives outside the repository (see docs/STORES.md).
+val uploadKey: Map<String, String> = file("${System.getProperty("user.home")}/.oneforall/android-upload.properties")
+    .takeIf { play && it.exists() }?.readLines().orEmpty()
+    .filter { "=" in it }.associate { it.substringBefore("=") to it.substringAfter("=") }
+
 android {
     namespace = "dev.oneforall.app"
     compileSdk = 36
@@ -11,17 +17,28 @@ android {
         applicationId = "dev.oneforall.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        // Google Play wants a higher number with every upload: -PversionCode=2, 3, ...
+        versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 1
+        versionName = "1.0"
+        // -Pplay builds the Google Play version: Play does not allow an app to fetch new code
+        // itself, so its engine is updated with each app update instead of once a day.
+        buildConfigField("boolean", "PLAY", "${play}")
+    }
+    signingConfigs {
+        if (uploadKey.isNotEmpty()) create("upload") {
+            storeFile = file(uploadKey.getValue("storeFile")); storePassword = uploadKey.getValue("storePassword")
+            keyAlias = uploadKey.getValue("keyAlias"); keyPassword = uploadKey.getValue("keyPassword")
+        }
     }
     // LAME makes the MP3s where ffmpeg cannot run.
     externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" } }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Replaced by your own key when you publish; this one only lets it install.
-            signingConfig = signingConfigs.getByName("debug")
+            // The APK on the website keeps the key it was first signed with, so updates install
+            // over it; the Play version is signed with the upload key.
+            signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
         }
     }
     // One file per kind of phone, so nobody downloads engines for the others.

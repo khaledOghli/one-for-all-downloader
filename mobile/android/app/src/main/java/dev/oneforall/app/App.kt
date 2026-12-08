@@ -67,8 +67,10 @@ object Engine {
         }
     }
 
-    /** Sites change every week, so the engine looks for a newer one once a day. */
+    /** Sites change every week, so the engine looks for a newer one once a day. The Google Play
+     *  version may not fetch code itself; there the engine is updated with each app update. */
     private fun refresh(app: android.content.Context) {
+        if (BuildConfig.PLAY) return
         val prefs = app.getSharedPreferences("engine", 0)
         val day = 24 * 3600_000L
         if (System.currentTimeMillis() - prefs.getLong("checked", 0) < day) return
