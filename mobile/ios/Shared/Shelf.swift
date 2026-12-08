@@ -42,7 +42,19 @@ nonisolated struct Pending: Codable, Equatable, Sendable {
 /// What the app and its share button have in common.
 nonisolated struct Shelf {
     private let defaults: UserDefaults
-    init(_ defaults: UserDefaults = UserDefaults(suiteName: "group.dev.oneforall.app") ?? .standard) { self.defaults = defaults }
+    init(_ defaults: UserDefaults = UserDefaults(suiteName: Shelf.group) ?? .standard) { self.defaults = defaults }
+
+    /// The folder the app and its share button share. The app is installed from the website
+    /// with a tool that signs it for the person's own Apple Account; such tools rename the
+    /// group and write the new name into the app's Info.plist.
+    static let group: String = {
+        let here = Bundle.main
+        let app = here.bundleURL.pathExtension == "appex" ? Bundle(url: here.bundleURL.deletingLastPathComponent().deletingLastPathComponent()) : nil
+        for bundle in [here, app].compactMap(\.self) {
+            if let renamed = (bundle.object(forInfoDictionaryKey: "ALTAppGroups") as? [String])?.first { return renamed }
+        }
+        return "group.dev.oneforall.app"
+    }()
 
     var pending: [Pending] {
         get { read("pending") ?? [] }
@@ -79,7 +91,7 @@ nonisolated struct Shelf {
         get { read("films") ?? [] }
         nonmutating set { write("films", newValue) }
     }
-    static var inbox: URL? { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.dev.oneforall.app")?.appending(path: "inbox") }
+    static var inbox: URL? { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)?.appending(path: "inbox") }
     /// A folder the person chose in Files.
     var folder: Data? {
         get { read("folder") }

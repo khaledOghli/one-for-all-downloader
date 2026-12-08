@@ -1,0 +1,51 @@
+{
+  "name": "One for All",
+  "identifier": "app.vercel.one-for-all-app.source",
+  "subtitle": "Save video, music and any file from a link.",
+  "description": "The iPhone and iPad app of One for All. Add this source once and AltStore or SideStore installs the app and brings each new version.",
+  "iconURL": "https://one-for-all-app.vercel.app/apple-touch-icon.png",
+  "website": "https://one-for-all-app.vercel.app",
+  "tintColor": "#14705a",
+  "featuredApps": [
+    "dev.oneforall.app"
+  ],
+  "apps": [
+    {
+      "name": "One for All",
+      "bundleIdentifier": "dev.oneforall.app",
+      "developerName": "One for All",
+      "subtitle": "Save video, music and any file from a link.",
+      "localizedDescription": "Paste a link and keep what it leads to: a video, its sound, or a file. Everything stays on your iPhone or iPad.\n\n- Videos: choose the quality from what the page really offers, with the size of each.\n- Sound only: keep just the audio, as M4A or MP3.\n- Any file: documents, PDFs, archives, pictures and more, straight from a link.\n- Checked first: every file is looked at on your device before it is kept.\n- Pause and continue, or start a download later.\n- Share from any app: press Share on a link and choose One for All.\n- Convert and edit: make a video smaller, cut it, join clips, or turn it into a GIF or MP3.\n\nNo account, no ads, no tracking. Nothing passes through our servers.\n\nPlease save only what you have the right to keep.",
+      "iconURL": "https://one-for-all-app.vercel.app/apple-touch-icon.png",
+      "tintColor": "#14705a",
+      "category": "utilities",
+      "screenshots": [
+        "https://one-for-all-app.vercel.app/altstore/iphone-1-start.jpg",
+        "https://one-for-all-app.vercel.app/altstore/iphone-2-quality.jpg",
+        "https://one-for-all-app.vercel.app/altstore/iphone-3-list.jpg",
+        "https://one-for-all-app.vercel.app/altstore/iphone-4-checked.jpg"
+      ],
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "202612080850",
+          "date": "2026-12-08",
+          "localizedDescription": "First version for AltStore and SideStore.",
+          "downloadURL": "https://github.com/khaledOghli/one-for-all-downloader/releases/download/v0.1.0/OneForAll-iPhone.ipa",
+          "size": 16547206,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSPhotoLibraryAddUsageDescription": "To put videos you save into your photos.",
+          "NSPhotoLibraryUsageDescription": "To remove a video from your photos when you delete it in One for All."
+        }
+      }
+    }
+  ],
+  "news": []
+}

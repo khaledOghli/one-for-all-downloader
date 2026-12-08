@@ -17,7 +17,8 @@ window.OFA = {
     linuxDeb: { file: REL + "OneForAll-Linux.deb", size: "214 MB" },
     android: { file: REL + "OneForAll-Android.apk", size: "65 MB", needs: "Android 7 or newer" },
     androidOld: { file: REL + "OneForAll-Android-older.apk", size: "58 MB", needs: "phones from before about 2017" },
-    iphone: { file: null, size: "", needs: "iPhone and iPad, iOS 17 or newer" },
+    // Not in the App Store: installed with AltStore or SideStore from the source next to this page.
+    iphone: { file: REL + "OneForAll-iPhone.ipa", size: "17 MB", needs: "iPhone and iPad, iOS 17 or newer, with AltStore or SideStore", source: "https://one-for-all-app.vercel.app/altstore.json" },
     extension: { file: REL + "OneForAll-browser-extension.zip", size: "15 kB", needs: "For Chrome, Edge, Brave and Firefox on a computer" },
   },
 };
