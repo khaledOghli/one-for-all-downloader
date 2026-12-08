@@ -4,6 +4,30 @@ What Apple, Google and the other places ask for, what is already done, and what 
 owner can do. Written in December 2026; the consoles change their forms often, so check
 each item there before submitting.
 
+## Decided 8 December 2026: not in the stores
+
+Apple rejected iPhone 1.0 (build 202612030835) on 7 December 2026 under Guideline 5.6 (features
+"intentionally hidden during the review process"): the app saves from video and social sites,
+while the listing, screenshots and review notes showed only free files. Neither store allows that
+kind of downloading (see below), and a store version without those sites was not wanted, so the
+app left both stores the next day:
+
+- **App Store:** removed from sale (Pricing and Availability, Remove App From Sale): not
+  available in any of the 175 countries. The rejected version was not resubmitted. Do not
+  resubmit a version that does the same: a second 5.6 rejection puts the developer account at
+  risk.
+- **Google Play:** unpublished (Test and release, Advanced settings, App availability). The app
+  record, the closed test and the "One for All testers" group still exist; Play offers to delete
+  the app, which was not done.
+- **Kept:** the website downloads (Android APK, desktop) and the browser extension.
+- **iPhone instead:** an AltStore source on the website (`site/altstore.json`). People install
+  AltStore or SideStore once and get One for All and its updates from there; it is signed with
+  their own Apple Account, so our developer account is not involved. `mobile/ios/ipa.sh` builds
+  the .ipa, `mobile/ios/altsource.py` puts it into the source; the .ipa goes into the GitHub
+  release. This build updates its engine once a day again, like the Android app.
+
+The sections below are the record of what was done for the stores.
+
 ## The problem first: store rules about downloading
 
 Both big stores reject apps whose purpose is saving video from sites that do not allow it:
@@ -59,32 +83,75 @@ are too large for GitHub Pages (100 MB per file): keep them in the GitHub releas
 
 ## Google Play: checklist
 
-Account
-- [ ] Google Play developer account: 25 US dollars once, with identity verification (an
-      organisation also needs a D-U-N-S number).
+Where it stands (3 December 2026): app **One for All: Downloader** created (package
+`dev.oneforall.app`, free, app ID 4974367814372759643, category Tools); default store listing
+saved with all text and graphics; "Closed testing - Alpha" has draft release 1.0 (1) with the
+bundle (version code 1, signed with the upload key, `PLAY = true`) and 178 countries. App content
+done: privacy policy, ads (none), app access (no sign-in), target audience (18+), data safety
+(nothing collected or shared), advertising ID (not used), government, financial and health (no).
+Foreground service declaration saved (data sync: network processing "Other" and media
+transcoding, video https://www.youtube.com/watch?v=q_vYYKNNKTQ, unlisted); trader status
+confirmed (yes, as the account); content rating done (All Other App Types, every answer No:
+rated for all ages, PEGI 3); store contact email and website
+https://one-for-all-app.vercel.app saved; tester email list "Testers" (the developer only,
+feedback to the developer email). All 16 changes sent for review in Publishing overview on
+3 December 2026 and published the same day: "Closed testing - Alpha" is Active with 1.0 (1).
+Later the same day the testers became the Google Group "One for All testers"
+(oneforall-testers@googlegroups.com: anyone can join and find it, only the owner posts or sees the
+members). Testers join the group at https://groups.google.com/g/oneforall-testers, then the test at
+https://play.google.com/apps/testing/dev.oneforall.app. Still open for production: at least 12
+testers opted in for 14 days.
+
+Account (Play Console, personal account "KhaledOghli")
+- [x] Developer account paid; identity verified on 26 November 2026.
+- [ ] Trader status: declare by 1 February 2027 (a trader's address and phone are shown to
+      people in the EU).
 - [ ] Personal accounts made after November 2023: a closed test with at least 12 testers who
       stay opted in for 14 days in a row, before production can be requested.
 
 The app
-- [x] Android App Bundle: `./gradlew :app:bundleRelease`.
+- [x] Google Play build: `./gradlew :app:bundleRelease -Pplay` (Java 17+, for example
+      `JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`), gives
+      `app/build/outputs/bundle/release/app-release.aab`. Each later upload needs a higher
+      number: `-PversionCode=2`, 3, ...
+- [x] No code fetched by the app itself (Play's Device and Network Abuse policy): with `-Pplay`
+      the daily engine update is off; the engine is updated with each app update. The APK on
+      the website still updates itself.
 - [x] Target SDK 36 (Play asks for 35 from August 2025, 36 from August 2026).
-- [ ] Upload key: make one and put it in `signingConfigs`; the release is now signed with the
-      debug key. Turn on Play App Signing.
-- [~] 16 KB memory pages (asked since November 2025): every library in the APK is aligned,
-      except five WebP libraries inside the ffmpeg package of youtubedl-android 0.18.1. On
-      16 KB phones ffmpeg then cannot start; the app joins H.264 and AAC itself and makes MP3s
-      with LAME, but 4K (VP9/AV1) and "make smaller" need ffmpeg. Fix: rebuild libwebp 1.6.0
-      with `-Wl,-z,max-page-size=16384` and put the five files into `libffmpeg.zip.so`.
+- [x] Upload key: `~/.oneforall/android-upload.p12` with its passwords in
+      `~/.oneforall/android-upload.properties`, outside the repository; only `-Pplay` builds use
+      it (the website APK keeps the key its users already have). Certificate SHA-256
+      `B6:6A:74:5A:4B:40:25:43:FB:BA:1D:D8:0D:DF:D7:67:7D:48:96:55:F7:83:A7:B4:D1:B3:01:B3:83:90:B3:AF`.
+      Keep a copy of both files somewhere safe. Let Google keep the app signing key (Play App
+      Signing, the default); a lost upload key can then be replaced through Play support.
+- [x] 16 KB memory pages: every program file in the bundle is aligned, which is what Play
+      checks. Still open, as a feature and not for Play: five WebP libraries inside the ffmpeg
+      package (in `libffmpeg.zip.so`, a zip Play does not look into) are not, so on 16 KB phones
+      ffmpeg cannot start; the app joins H.264 and AAC itself and makes MP3s with LAME, but 4K
+      (VP9/AV1) and "make smaller" need ffmpeg. Fix: rebuild libwebp 1.6.0 (NDK r27, API 24,
+      `-DWEBP_ENABLE_SWAP_16BIT_CSP=ON`, `-Wl,-z,max-page-size=16384`) and put the five files
+      into `libffmpeg.zip.so`.
 
-Store listing
-- [ ] App name (30 characters), short description (80), full description (4,000): drafts below.
-- [ ] Icon 512 × 512 PNG: export `docs/app-icon.svg`.
-- [ ] Feature graphic 1024 × 500.
-- [ ] 2 to 8 phone screenshots; 7- and 10-inch tablet screenshots to be shown to tablets.
+Store listing (files in `mobile/android/store/`)
+- [x] App name, short description (80), full description (4,000): drafts below.
+- [x] Icon 512 x 512: `play-icon.png` (from `play-icon.svg`, full square; Play rounds it).
+- [x] Feature graphic 1024 x 500: `feature-graphic.png` (from `feature-graphic.svg`, the
+      iPhone header art).
+- [x] Phone screenshots, 1080 x 1920, from the Play build on an Android 15 emulator, with
+      Blender's open movies, a Blender PDF and the free 7-Zip installer: `phone/`.
+- [x] 10-inch tablet screenshots, 1600 x 2560: `tablet/` (also fine for the 7-inch slot).
+      Taken on two emulators made for it and removed after: Android 15 (google_apis_playstore),
+      1080 x 1920 at 420 dpi and 1600 x 2560 at 320 dpi, with the system UI demo mode for a
+      clean status bar (9:41, full battery). Play refuses screenshots longer than twice their
+      width, so not a 20:9 phone.
+- [x] Foreground service demo video: `foreground-service-demo.mp4` (1080 x 1920, 1:57), from
+      the Play build on a scratch Android 15 emulator, removed after. A video download keeps
+      going with its notification after leaving the app, then a conversion to 480p in "Convert
+      and edit" does the same (that part at double speed).
 - [ ] Category: Tools. Contact email (required), website, privacy policy URL.
 
 App content (Policy, App content in the Play Console)
-- [ ] Privacy policy: the URL above.
+- [x] Privacy policy: the URL above (saved in Play Console).
 - [ ] Ads: contains no ads.
 - [ ] App access: everything works without signing in.
 - [ ] Content rating: fill in the questionnaire (Utility / Tools category).
