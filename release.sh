@@ -87,7 +87,7 @@ if $try; then
   say "Tried: everything builds. The files are in $work; nothing was pushed or published."
   exit 0
 fi
-gh release upload "$tag" "$work"/* --clobber
+gh release upload "$tag" "$work"/*.* --clobber
 
 say "4. Waiting for GitHub's installers"
 run=""

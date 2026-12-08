@@ -5,8 +5,8 @@
 const REL = "https://github.com/khaledOghli/one-for-all-downloader/releases/latest/download/";
 
 window.OFA = {
-  version: "0.1.0",
-  released: "2 December 2026",
+  version: "1.1.0",
+  released: "8 December 2026",
   // Shown on the support page and in the terms. Fill in before publishing.
   contact: "",
   downloads: {
