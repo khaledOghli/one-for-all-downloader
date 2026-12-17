@@ -8,6 +8,10 @@ common = 'SWIFT_VERSION = 6.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; TARGETED_DEVIC
 T = {
  "OneForAll": ("com.apple.product-type.application", "OneForAll.app", "wrapper.application", ["App", "Shared"], 'SWIFT_OBJC_BRIDGING_HEADER = App/Engine/Bridge.h; ENABLE_USER_SCRIPT_SANDBOXING = NO; FRAMEWORK_SEARCH_PATHS = "$(inherited) $(PROJECT_DIR)/Engine"; OTHER_LDFLAGS = "$(inherited) -framework JavaScriptCore"; PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app; INFOPLIST_FILE = App/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = "One for All"; CODE_SIGN_ENTITLEMENTS = App/App.entitlements; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";'),
  "Share": ("com.apple.product-type.app-extension", "Share.appex", "wrapper.app-extension", ["Share", "Shared"], 'PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.share; INFOPLIST_FILE = Share/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = "One for All"; CODE_SIGN_ENTITLEMENTS = Share/Share.entitlements; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";'),
+ # The same sheet in the list of actions, as "Download with One for All": it starts at once. It needs
+ # no App Group (one more thing to set up for every Apple Account): the link rides in the one that opens the app.
+ # Its icon is only a shape: iOS draws it from the transparency of Action/Assets.xcassets (made by icons.py).
+ "Action": ("com.apple.product-type.app-extension", "Action.appex", "wrapper.app-extension", ["Action", "Share", "Shared"], 'PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.action; INFOPLIST_FILE = Action/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = "Download with One for All"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";'),
  # LAME (LGPL) is a framework of its own, so that anyone can put another one in its place.
  "Lame": ("com.apple.product-type.framework", "Lame.framework", "wrapper.framework", ["lame"], 'PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.lame; GCC_WARN_INHIBIT_ALL_WARNINGS = YES; GCC_PREPROCESSOR_DEFINITIONS = "$(inherited) HAVE_CONFIG_H=1"; HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/../lame/include $(PROJECT_DIR)/../lame/src"; DYLIB_INSTALL_NAME_BASE = "@rpath"; INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks"; SKIP_INSTALL = YES; DEFINES_MODULE = NO; APPLICATION_EXTENSION_API_ONLY = YES; MARKETING_VERSION = 3.100;'),
  "Tests": ("com.apple.product-type.bundle.unit-test", "Tests.xctest", "wrapper.cfbundle", ["Tests"], 'PRODUCT_BUNDLE_IDENTIFIER = dev.oneforall.app.tests; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OneForAll.app/OneForAll"; BUNDLE_LOADER = "$(TEST_HOST)";'),
@@ -16,18 +20,20 @@ T = {
 }
 o = []
 def add(id, body): o.append(f"\t\t{id} = {{{body}}};")
-for f in ("App", "Share", "Shared", "Tests", "Shots", "lame"):
-    skip = {"App": ("OneForAll", "Info.plist, python/engine.py"), "Share": ("Share", "Info.plist")}.get(f)
-    ex = f'exceptions = ({i("ex"+f)},); ' if skip else ""
+roots = ("App", "Share", "Action", "Shared", "Tests", "Shots", "lame")
+for f in roots:
+    skips = {"App": [("OneForAll", "Info.plist, python/engine.py")], "Share": [("Share", "Info.plist"), ("Action", "Info.plist")], "Action": [("Action", "Info.plist")]}.get(f, [])
+    exid = lambda t, f=f: i("ex" + f) if t == f or (f, t) == ("App", "OneForAll") else i("ex" + f + t)
+    ex = f'exceptions = ({"".join(exid(t) + "," for t, _ in skips)}); ' if skips else ""
     add(i("g" + f), f'isa = PBXFileSystemSynchronizedRootGroup; {ex}{'name = lame; path = ../lame/src' if f == "lame" else f"path = {f}"}; sourceTree = "<group>"; ')
-    if skip: add(i("ex" + f), f'isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = ({skip[1]},); target = {i("t"+skip[0])}; ')
+    for t, files in skips: add(exid(t), f'isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = ({files},); target = {i("t"+t)}; ')
 for n, (kind, product, ft, folders, extra) in T.items():
     add(i("p" + n), f'isa = PBXFileReference; explicitFileType = {ft}; includeInIndex = 0; path = {product}; sourceTree = BUILT_PRODUCTS_DIR; ')
     for ph, isa in (("s", "PBXSourcesBuildPhase"), ("f", "PBXFrameworksBuildPhase"), ("r", "PBXResourcesBuildPhase")):
         files = i("bfpy") + "," + i("bflame") + "," if ph == "f" and n == "OneForAll" else ""
         add(i(ph + n), f'isa = {isa}; buildActionMask = 2147483647; files = ({files}); runOnlyForDeploymentPostprocessing = 0; ')
     phases = [i("s" + n), i("f" + n), i("r" + n)] + ([i("embedpy"), i("python"), i("embed")] if n == "OneForAll" else [])
-    deps = {"OneForAll": ["Share", "Lame"], "Tests": ["OneForAll"], "Shots": ["OneForAll"]}.get(n, [])
+    deps = {"OneForAll": ["Share", "Action", "Lame"], "Tests": ["OneForAll"], "Shots": ["OneForAll"]}.get(n, [])
     for d in deps:
         add(i("x" + n + d), f'isa = PBXContainerItemProxy; containerPortal = {i("project")}; proxyType = 1; remoteGlobalIDString = {i("t"+d)}; remoteInfo = {d}; ')
         add(i("d" + n + d), f'isa = PBXTargetDependency; target = {i("t"+d)}; targetProxy = {i("x"+n+d)}; ')
@@ -37,7 +43,8 @@ for n, (kind, product, ft, folders, extra) in T.items():
         add(i("c" + n + c), f'isa = XCBuildConfiguration; buildSettings = {{PRODUCT_NAME = "$(TARGET_NAME)"; {common}{opt}{extra} }}; name = {c}; ')
     add(i("l" + n), f'isa = XCConfigurationList; buildConfigurations = ({i("c"+n+"Debug")},{i("c"+n+"Release")},); defaultConfigurationName = Release; ')
 add(i("bf"), f'isa = PBXBuildFile; fileRef = {i("pShare")}; settings = {{ATTRIBUTES = (RemoveHeadersOnCopy, ); }}; ')
-add(i("embed"), f'isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = ({i("bf")},); name = "Embed Extensions"; runOnlyForDeploymentPostprocessing = 0; ')
+add(i("bfAction"), f'isa = PBXBuildFile; fileRef = {i("pAction")}; settings = {{ATTRIBUTES = (RemoveHeadersOnCopy, ); }}; ')
+add(i("embed"), f'isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = ({i("bf")},{i("bfAction")},); name = "Embed Extensions"; runOnlyForDeploymentPostprocessing = 0; ')
 add(i("pyfw"), 'isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Python.xcframework; path = Engine/Python.xcframework; sourceTree = "<group>"; ')
 add(i("bfpy"), f'isa = PBXBuildFile; fileRef = {i("pyfw")}; ')
 add(i("bfpye"), f'isa = PBXBuildFile; fileRef = {i("pyfw")}; settings = {{ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }}; ')
@@ -62,7 +69,7 @@ install_python Engine/Python.xcframework
 quoted = script.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 add(i("python"), f'isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (); inputPaths = (); outputPaths = (); name = "Install Python"; runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/bash; shellScript = "{quoted}"; ')
 add(i("products"), f'isa = PBXGroup; children = ({",".join(i("p"+n) for n in T)},); name = Products; sourceTree = "<group>"; ')
-add(i("root"), f'isa = PBXGroup; children = ({",".join(i("g"+f) for f in ("App","Share","Shared","Tests","Shots","lame"))},{i("pyfw")},{i("products")},); sourceTree = "<group>"; ')
+add(i("root"), f'isa = PBXGroup; children = ({",".join(i("g"+f) for f in roots)},{i("pyfw")},{i("products")},); sourceTree = "<group>"; ')
 for c in ("Debug", "Release"): add(i("cp" + c), f'isa = XCBuildConfiguration; buildSettings = {{ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; }}; name = {c}; ')
 add(i("lp"), f'isa = XCConfigurationList; buildConfigurations = ({i("cpDebug")},{i("cpRelease")},); defaultConfigurationName = Release; ')
 groups = " ".join(f'{i("t"+n)} = {{SystemCapabilities = {{com.apple.ApplicationGroups.iOS = {{enabled = 1; }}; }}; }};' for n in ("OneForAll", "Share"))

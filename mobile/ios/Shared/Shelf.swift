@@ -64,6 +64,11 @@ nonisolated struct Shelf {
         get { read("usual") ?? .best }
         nonmutating set { write("usual", newValue) }
     }
+    /// Sharing a link starts it in the usual quality, without the choices.
+    var direct: Bool {
+        get { read("direct") ?? false }
+        nonmutating set { write("direct", newValue) }
+    }
     var photos: Bool {
         get { read("photos") ?? true }
         nonmutating set { write("photos", newValue) }
@@ -101,6 +106,24 @@ nonisolated struct Shelf {
     private func read<T: Decodable>(_ key: String) -> T? { defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(T.self, from: $0) } }
     private func write(_ key: String, _ value: (some Encodable)?) {
         if let value, let data = try? JSONEncoder().encode(value) { defaults.set(data, forKey: key) } else { defaults.removeObject(forKey: key) }
+    }
+}
+
+/// "Download with One for All" has no folder shared with the app: the link rides along in
+/// the link that opens the app, oneforall://now?link=…
+nonisolated enum Handover {
+    static func url(for link: URL, title: String) -> URL? {
+        var c = URLComponents()
+        c.scheme = "oneforall"
+        c.host = "now"
+        c.queryItems = [URLQueryItem(name: "link", value: link.absoluteString), URLQueryItem(name: "title", value: String(title.prefix(200)))]
+        return c.url
+    }
+
+    static func read(_ url: URL) -> (link: URL, title: String)? {
+        guard url.scheme?.lowercased() == "oneforall", url.host() == "now", let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
+              let link = items.first(where: { $0.name == "link" })?.value.flatMap(URL.init(string:)), isWeb(link) else { return nil }
+        return (link, String((items.first { $0.name == "title" }?.value ?? "").prefix(200)))
     }
 }
 

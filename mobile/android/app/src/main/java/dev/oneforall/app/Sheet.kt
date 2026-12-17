@@ -137,6 +137,7 @@ private fun Video(url: String, l: Look, usual: Kind, onList: () -> Unit, pick: (
     val want = when (usual) { Kind.P720 -> 720; Kind.P480 -> 480; Kind.Max -> Int.MAX_VALUE; else -> 1080 }
     var height by remember { mutableIntStateOf((l.qualities.firstOrNull { it.height <= want } ?: l.qualities.lastOrNull())?.height ?: 0) }
     var start by remember { mutableLongStateOf(0L) }
+    var always by remember { mutableStateOf(false) }
     val mp3 = l.duration?.let { (it * 190 * 125).toLong() }
     val size = if (sound) (if (format == Kind.M4a) l.audio else mp3) else l.qualities.firstOrNull { it.height == height }?.size
     Column(Modifier.fillMaxWidth().navigationBarsPadding()) {
@@ -164,14 +165,19 @@ private fun Video(url: String, l: Look, usual: Kind, onList: () -> Unit, pick: (
             if (!sound && !Engine.ffmpegRuns && l.qualities.isNotEmpty()) Text("This phone joins picture and sound itself, which works for H.264 only.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             When(start) { start = it }
             if (l.saved) Text("You saved this one before.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Choice("Always like this, without asking", "Sharing then starts at once in this quality. You can turn it off in Settings.", always) { always = it }
             Spacer(Modifier.height(4.dp))
         }
         val about = if (sound) format == Kind.Mp3 else l.qualities.firstOrNull { it.height == height }?.exact == false
         Go("Download", size?.let { (if (about) "about " else "") + bytes(c, it) }) {
+            if (always) Settings(c).let { it.usual = if (sound) format else kindFor(height); it.direct = true }
             pick(listOf(Job(url = url, kind = if (sound) format else Kind.Best, title = l.title, start = start, height = if (sound) 0 else height, thumb = l.thumb.orEmpty())))
         }
     }
 }
+
+/** The usual quality nearest to a height picked from what one video has. */
+fun kindFor(height: Int) = when { height <= 0 -> Kind.Best; height <= 480 -> Kind.P480; height <= 720 -> Kind.P720; height <= 1080 -> Kind.Best; else -> Kind.Max }
 
 @Composable
 private fun Playlist(l: Look, usual: Kind, pick: (List<Job>) -> Unit) {

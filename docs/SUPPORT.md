@@ -52,7 +52,7 @@
 ## Using it
 
 - **Saving something:** copy the link, paste it into One for All, choose video, sound or file,
-  and press Download. On a phone, you can also press Share on a link and choose One for All.
+  and press Download. On a phone, you can also press Share on a link and choose One for All. To skip the questions, choose "Download with One for All" in the list of actions on iPhone, or "Download now" on Android: it starts at once in your usual quality.
 - **Where files go:** on a computer, the Downloads folder, in "One for All". On Android, in
   Movies, Music or Download. On a computer you can choose another folder in Settings.
 - **Pause and continue:** press pause in the queue. The download continues where it stopped,

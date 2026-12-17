@@ -79,6 +79,9 @@ They share no code with the desktop app and need none of it at run time.
   AVFoundation on iOS, with the app on screen.
 - A share extension on iOS may use too little memory for the engine, so it leaves the
   link in the App Group and opens the app. If iOS does not let it, the link waits there.
+  The action "Download with One for All" (Android: "Download now") starts at once in the usual
+  quality. On iOS it has no App Group: the link rides in oneforall://now?link=… and is lost if
+  iOS does not open the app.
 - Files go to the app's folder in Files, to Photos, and to a folder the person chose.
   On Android to Download/One for All or a folder the person chose.
 - Once a day the engine is refreshed. On iOS the new yt-dlp is checked against the

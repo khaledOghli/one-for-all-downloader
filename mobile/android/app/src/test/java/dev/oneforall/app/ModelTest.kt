@@ -54,4 +54,12 @@ class ModelTest {
         assertEquals(BUSY, explain("ERROR: [youtube] abc: HTTP Error 503: Service Unavailable"))
         assertEquals("It is no longer there.", explain("ERROR: HTTP Error 404: it is no longer there"))
     }
+
+    @Test fun `a picked height becomes the nearest usual quality`() {
+        assertEquals(Kind.Best, kindFor(0))
+        assertEquals(Kind.P480, kindFor(360))
+        assertEquals(Kind.P720, kindFor(720))
+        assertEquals(Kind.Best, kindFor(1080))
+        assertEquals(Kind.Max, kindFor(2160))
+    }
 }

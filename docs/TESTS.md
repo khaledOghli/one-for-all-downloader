@@ -259,7 +259,7 @@ browser cookies, proxies, file drop, notifications and sounds.
 
 ## Feature run (2 December 2026, evening)
 
-All automatic tests: 113 Rust, 9 UI, extension, 31 Android, 78 iPhone; clippy and rustfmt clean.
+All automatic tests: 113 Rust, 9 UI, extension, 32 Android, 79 iPhone; clippy and rustfmt clean.
 
 Real links through the command line, each result decoded to the end by ffmpeg:
 

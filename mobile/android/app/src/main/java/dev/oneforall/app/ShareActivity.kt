@@ -15,6 +15,8 @@ import androidx.compose.runtime.Composable
 
 /** Opens when someone presses Share in a video app and picks One for All, or asks for the copied link. */
 class ShareActivity : ComponentActivity() {
+    companion object { const val NOW = "dev.oneforall.app.Now" }
+
     private var chosen: (() -> Unit)? = null
     private val ask = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { chosen?.invoke() }
     private var waiting = false
@@ -58,7 +60,8 @@ class ShareActivity : ComponentActivity() {
 
     private fun show(url: String, title: String) {
         Clip.taken(this, url)
-        if (Settings(this).direct) start(listOf(Job(url = url, kind = Settings(this).usual, title = title.take(120)))) else setContent { key(url) { Look { Choices(url, title.take(120)) } } }
+        // "Download now" in the share list never asks; the other entry asks unless told not to.
+        if (Settings(this).direct || intent?.component?.className == NOW) start(listOf(Job(url = url, kind = Settings(this).usual, title = title.take(120)))) else setContent { key(url) { Look { Choices(url, title.take(120)) } } }
     }
 
     private fun start(jobs: List<Job>) {

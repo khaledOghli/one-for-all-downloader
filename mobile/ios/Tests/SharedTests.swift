@@ -17,7 +17,16 @@ struct SharedTests {
     @Test func `keeps what was shared until the app takes it`() throws {
         let d = try #require(UserDefaults(suiteName: "test-\(UUID())"))
         Shelf(d).pending.append(Pending(url: URL(string: "https://a.com")!, title: "", choice: .m4a))
-        #expect(Shelf(d).pending.count == 1 && Shelf(d).usual == .best && Shelf(d).photos)
+        #expect(Shelf(d).pending.count == 1 && Shelf(d).usual == .best && Shelf(d).photos && !Shelf(d).direct)
+    }
+
+    @Test func `the action hands the link over in the one that opens the app`() throws {
+        let link = try #require(URL(string: "https://youtu.be/abc?si=x&t=10"))
+        let opening = try #require(Handover.url(for: link, title: "Cats & dogs"))
+        let h = try #require(Handover.read(opening))
+        #expect(h.link == link && h.title == "Cats & dogs")
+        #expect(Handover.read(URL(string: "oneforall://now?link=file:///etc/passwd")!) == nil)
+        #expect(Handover.read(URL(string: "oneforall://shared")!) == nil)
     }
 
     @Test func `the privacy policy in the app is the one in docs`() throws {

@@ -7,6 +7,7 @@ struct SettingsSheet: View {
     let model: Downloads
     @State private var usual = Choice.best
     @State private var photos = true
+    @State private var direct = false
     @State private var mp3 = 0
     @State private var folder: String?
     @State private var choosing = false
@@ -22,6 +23,9 @@ struct SettingsSheet: View {
                     Section("Usual quality") {
                         Picker("Usual quality", selection: $usual) { ForEach(Choice.allCases) { Text("\($0.name), \($0.note)").tag($0) } }.pickerStyle(.inline).labelsHidden()
                     }
+                    Section {
+                        Toggle("Start at once when I share", isOn: $direct)
+                    } footer: { Text("Uses the usual quality, without asking. One for All opens to start it; go back with the link at the top left and it keeps going.") }
                     Section {
                         Picker("MP3 quality", selection: $mp3) {
                             Text("Best, varying").tag(0)
@@ -51,11 +55,12 @@ struct SettingsSheet: View {
             .navigationTitle("Settings").navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("Done") { dismiss() } }
         }
-        .onAppear { usual = model.shelf.usual; photos = model.shelf.photos; mp3 = model.shelf.mp3; folder = name() }
+        .onAppear { usual = model.shelf.usual; photos = model.shelf.photos; direct = model.shelf.direct; mp3 = model.shelf.mp3; folder = name() }
         .task(id: phase) { silent = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied }
         .onChange(of: usual) { model.shelf.usual = usual }
         .onChange(of: mp3) { model.shelf.mp3 = mp3 }
         .onChange(of: photos) { model.shelf.photos = photos }
+        .onChange(of: direct) { model.shelf.direct = direct }
         .fileImporter(isPresented: $choosing, allowedContentTypes: [.folder]) { result in
             guard let url = try? result.get(), url.startAccessingSecurityScopedResource() else { return }
             defer { url.stopAccessingSecurityScopedResource() }

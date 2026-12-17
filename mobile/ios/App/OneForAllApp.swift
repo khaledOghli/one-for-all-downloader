@@ -13,8 +13,12 @@ struct OneForAllApp: App {
         WindowGroup {
             Home(model: model)
                 .tint(Color.ink)
-                // The share button opens the app with this; the links are on the shelf.
-                .onOpenURL { _ in model.catchUp() }
+                // The share button opens the app with this; the links are on the shelf,
+                // or, from "Download with One for All", in the link itself.
+                .onOpenURL { url in
+                    if let h = Handover.read(url) { model.add(Pending(url: h.link, title: h.title, choice: model.shelf.usual)) }
+                    model.catchUp()
+                }
                 .onChange(of: phase, initial: true) { _, now in
                     if now == .active {
                         model.catchUp()

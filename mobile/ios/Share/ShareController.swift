@@ -2,11 +2,11 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-/// Opens when someone presses Share in a video app and picks One for All.
+/// Opens when someone presses Share in a video app and picks One for All, or the action "Download with One for All".
 final class ShareController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
-        let model = ShareModel(close: { [weak self] in self?.extensionContext?.completeRequest(returningItems: nil) }, openApp: { [weak self] in self?.openApp() })
+        let model = ShareModel(close: { [weak self] in self?.extensionContext?.completeRequest(returningItems: nil) }, openApp: { [weak self] in self?.openApp($0) })
         let host = UIHostingController(rootView: ShareSheet(model: model))
         addChild(host)
         host.view.frame = view.bounds
@@ -18,8 +18,7 @@ final class ShareController: UIViewController {
     }
 
     /// The download needs more memory than a share sheet is given, so the app does it.
-    private func openApp() {
-        guard let url = URL(string: "oneforall://shared") else { return }
+    private func openApp(_ url: URL) {
         var next: UIResponder? = self
         while let r = next {
             if let app = r as? UIApplication { return app.open(url) }
@@ -36,13 +35,17 @@ final class ShareModel {
     private(set) var title = ""
     let usual = Shelf().usual
     var draft = Draft()
+    /// Next time, sharing starts at once in the quality picked now.
+    var always = false
     private(set) var films: [String] = []
     private(set) var starts: Date?
     private(set) var asked = false
     let close: () -> Void
-    private let openApp: () -> Void
+    private let openApp: (URL) -> Void
+    /// "Download with One for All", in the list of actions: never asks, and has no shelf.
+    private let atOnce = Bundle.main.object(forInfoDictionaryKey: "OFAStartAtOnce") as? Bool == true
 
-    init(close: @escaping () -> Void, openApp: @escaping () -> Void) {
+    init(close: @escaping () -> Void, openApp: @escaping (URL) -> Void) {
         self.close = close
         self.openApp = openApp
     }
@@ -63,6 +66,8 @@ final class ShareModel {
         draft = Draft(url)
         if let found = url { title = title.replacing(found.absoluteString, with: "").trimmingCharacters(in: .whitespacesAndNewlines) }
         step = !films.isEmpty ? .films : url == nil ? .failed("There is no link in what was shared.") : .choosing
+        if step == .choosing, atOnce, let url, isWeb(url), let handover = Handover.url(for: url, title: title) { finish(handover) }
+        else if step == .choosing, Shelf().direct { pick(usual) }
     }
 
     /// Videos themselves go to the converter in the app.
@@ -93,6 +98,7 @@ final class ShareModel {
 
     func pick(_ choice: Choice) {
         guard let url, isWeb(url), step == .choosing, draft.fine else { return }
+        if always { Shelf().usual = choice; Shelf().direct = true }
         let plan = draft.plan()
         starts = plan.start
         Shelf().pending.append(Pending(url: url, title: String(title.prefix(200)), choice: choice, list: draft.list, plan: plan))
@@ -107,9 +113,9 @@ final class ShareModel {
         finish()
     }
 
-    private func finish() {
+    private func finish(_ opening: URL = URL(string: "oneforall://shared")!) {
         step = .done
-        openApp()
+        openApp(opening)
         Task {
             try? await Task.sleep(for: .seconds(1.5))
             close()
@@ -135,6 +141,13 @@ struct ShareSheet: View {
                         .background(Color.tint, in: .rect(cornerRadius: 14)).foregroundStyle(Color.stored).buttonStyle(.plain)
                         Text("Or start at once").font(.footnote.weight(.semibold)).foregroundStyle(Color.quiet).padding(.top, 4)
                         Choices(usual: model.usual, pick: model.pick).disabled(!model.draft.fine).opacity(model.draft.fine ? 1 : 0.4)
+                        Toggle(isOn: $model.always) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Always like this, without asking")
+                                Text("Sharing then starts at once in the quality you tap. You can turn it off in Settings.").font(.footnote).foregroundStyle(Color.quiet)
+                            }
+                        }
+                        .tint(Color.stored)
                         Options(draft: $model.draft, mayBeList: model.url.map(mayBeList) ?? false)
                     case .films:
                         Text(model.films.count == 1 ? "1 video" : "\(model.films.count) videos").foregroundStyle(Color.quiet)

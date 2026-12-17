@@ -63,6 +63,15 @@
             android:resizeableActivity="true"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden" />
 
+        <!-- A second entry in the share list that downloads at once in the usual quality, no sheet. -->
+        <activity-alias android:name=".Now" android:exported="true" android:icon="@mipmap/ic_now" android:roundIcon="@mipmap/ic_now" android:label="Download now" android:targetActivity=".ShareActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+
         <activity-alias android:name=".Copied" android:exported="false" android:label="Download" android:targetActivity=".ShareActivity" />
 
         <activity android:name=".ConvertActivity" android:exported="true" android:label="Convert" android:taskAffinity="" android:windowSoftInputMode="adjustResize">

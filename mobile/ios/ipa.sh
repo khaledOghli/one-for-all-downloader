@@ -17,6 +17,7 @@ cp -R "$work/OneForAll.xcarchive/Products/Applications/OneForAll.app" "$work/Pay
 # button; AltStore and SideStore read that and sign it again for the person's Apple Account.
 find "$app" -depth \( -name "*.framework" -o -name "*.dylib" -o -name "*.so" \) -print0 | xargs -0 codesign -f -s - --timestamp=none
 codesign -f -s - --timestamp=none --entitlements Share/Share.entitlements "$app/PlugIns/Share.appex"
+codesign -f -s - --timestamp=none "$app/PlugIns/Action.appex"
 codesign -f -s - --timestamp=none --entitlements App/App.entitlements "$app"
 out="$work/OneForAll-iPhone.ipa"
 (cd "$work" && zip -qry "$out" Payload)

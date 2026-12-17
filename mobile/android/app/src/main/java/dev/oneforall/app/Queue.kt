@@ -428,6 +428,12 @@ object Queue {
         }
         check()
         val made = made()
+        // Started at once from Share: perhaps a file and not a video at all.
+        val remote = if (made.isEmpty() && !list && failure?.message.orEmpty().contains("Unsupported URL", true)) Files.probe(asked.url) else null
+        if (remote != null) {
+            say(asked.id) { it.copy(kind = Kind.File, title = it.title.ifBlank { remote.name }) }
+            return@inFolder file(asked.copy(kind = Kind.File), work)
+        }
         if (made.isEmpty() || !list) failure?.let { throw it }
         if (made.isEmpty() && known != null) return@inFolder emptyList()
         check(made.isNotEmpty()) { "ERROR: The site answered, but there was nothing to save" }
