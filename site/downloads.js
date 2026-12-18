@@ -5,13 +5,13 @@
 const REL = "https://github.com/khaledOghli/one-for-all-downloader/releases/latest/download/";
 
 window.OFA = {
-  version: "1.1.0",
-  released: "8 December 2026",
+  version: "1.2.0",
+  released: "18 December 2026",
   // Shown on the support page and in the terms. Fill in before publishing.
   contact: "",
   downloads: {
-    mac: { file: REL + "OneForAll-Mac-AppleChip.dmg", size: "182 MB", needs: "macOS 12 or newer, Apple chip (M1 and later)" },
-    macIntel: { file: REL + "OneForAll-Mac-Intel.dmg", size: "175 MB", needs: "Macs with an Intel chip" },
+    mac: { file: REL + "OneForAll-Mac-AppleChip.dmg", size: "165 MB", needs: "macOS 12 or newer, Apple chip (M1 and later)" },
+    macIntel: { file: REL + "OneForAll-Mac-Intel.dmg", size: "159 MB", needs: "Macs with an Intel chip" },
     windows: { file: REL + "OneForAll-Windows-setup.exe", size: "141 MB", needs: "Windows 10 and 11, 64-bit" },
     linux: { file: REL + "OneForAll-Linux.AppImage", size: "91 MB", needs: "Any 64-bit Linux: Ubuntu, Fedora, Debian, Mint, Arch and more" },
     linuxDeb: { file: REL + "OneForAll-Linux.deb", size: "214 MB" },

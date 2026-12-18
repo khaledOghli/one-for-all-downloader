@@ -27,6 +27,15 @@
       ],
       "versions": [
         {
+          "version": "1.2.0",
+          "buildVersion": "202612170212",
+          "date": "2026-12-18",
+          "localizedDescription": "First version for AltStore and SideStore.",
+          "downloadURL": "https://github.com/khaledOghli/one-for-all-downloader/releases/download/v1.2.0/OneForAll-iPhone.ipa",
+          "size": 16681600,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.1.0",
           "buildVersion": "202612080949",
           "date": "2026-12-08",
