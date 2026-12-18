@@ -245,9 +245,10 @@ Later, before each update
 - **F-Droid:** lists downloaders of this kind. It builds from source and needs a free license
   (the Android app is GPL-3.0) and no tracking; prebuilt binaries inside dependencies are
   looked at closely.
-- **Mac:** a Developer ID certificate (part of the 99-dollar program) and notarization
-  (`xcrun notarytool`) make the installer open without a warning. Without it, people press
-  Open Anyway in System Settings, Privacy & Security, once.
+- **Mac:** done. The installers are signed with the Developer ID certificate (part of the
+  99-dollar program; only the Account Holder can make one) and notarized by Apple, so they
+  open without a warning. `crates/desktop/mac.sh` does it on the release Mac, where the
+  certificate's key and the notary password are kept; GitHub builds no Mac installers.
 - **Windows:** a code signing certificate (or Azure Trusted Signing) stops the SmartScreen
   warning. The Microsoft Store has rules about content rights like the others.
 - **iPhone in the EU:** alternative marketplaces such as AltStore PAL; Apple still notarizes

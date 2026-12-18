@@ -1,5 +1,7 @@
-# Tests every change, and builds the Mac, Windows and Linux installers when a version tag
+# Tests every change, and builds the Windows and Linux installers when a version tag
 # such as v1.1.0 is pushed (release.sh does that). They land in the draft release.
+# The Mac ones are built on the release Mac instead, where the Developer ID lives, so they
+# are signed and notarized: crates/desktop/mac.sh.
 name: Build
 
 on:
@@ -13,7 +15,7 @@ on:
         description: Release to build installers for, e.g. v0.1.0
         required: true
       only:
-        description: Build only these systems (macOS, Windows, Linux, comma-separated); empty for all
+        description: Build only these systems (Windows, Linux, comma-separated); empty for both
         required: false
         default: ""
 
@@ -48,8 +50,6 @@ jobs:
         run: |
           import json, os
           every = [
-              {"os": "macos-15", "system": "macOS", "target": "aarch64-apple-darwin"},
-              {"os": "macos-15", "system": "macOS", "target": "x86_64-apple-darwin"},
               {"os": "windows-2025", "system": "Windows", "target": "x86_64-pc-windows-msvc"},
               {"os": "ubuntu-24.04", "system": "Linux", "target": "x86_64-unknown-linux-gnu"},
           ]
@@ -110,8 +110,6 @@ jobs:
           b=target/${{ matrix.target }}/release/bundle
           name() { for f in "$@"; do if [ -f "$f" ]; then cp "$f" "out/$OUT"; fi; done; }
           case "${{ matrix.target }}" in
-            aarch64-apple-darwin) OUT=OneForAll-Mac-AppleChip.dmg name $b/dmg/*.dmg ;;
-            x86_64-apple-darwin) OUT=OneForAll-Mac-Intel.dmg name $b/dmg/*.dmg ;;
             *windows*) OUT=OneForAll-Windows-setup.exe name $b/nsis/*-setup.exe ;;
             *linux*)
               OUT=OneForAll-Linux.deb name $b/deb/*.deb

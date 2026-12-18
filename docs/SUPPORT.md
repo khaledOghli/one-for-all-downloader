@@ -7,9 +7,10 @@
 1. Open the downloaded `.dmg` and drag One for All into Applications. There is one for Macs
    with an Apple chip (M1 and later) and one for Macs with an Intel chip; Apple menu, About
    This Mac shows which you have.
-2. The first time, macOS may say it cannot check the app for malicious software. Press Done,
-   open System Settings, Privacy & Security, scroll down and press Open Anyway next to
-   One for All, then confirm. After that it opens normally.
+2. The first time, macOS asks whether to open an app downloaded from the internet: press
+   Open. The app is signed by its maker and checked by Apple, like any app from outside the
+   App Store. (Older versions were not, and needed Open Anyway in System Settings, Privacy
+   & Security, once.)
 3. It needs macOS 12 or newer.
 
 ### Windows

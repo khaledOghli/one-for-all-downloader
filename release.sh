@@ -5,16 +5,17 @@
 #   ./release.sh 1.1.0 --try      builds everything here and stops: nothing is pushed or published
 #
 # 1. Puts the version in every app (VERSION, desktop, phone apps, extension) and commits it.
-# 2. Pushes it with the tag v1.1.0 to a draft release: GitHub builds the Mac, Windows and Linux
+# 2. Pushes it with the tag v1.1.0 to a draft release: GitHub builds the Windows and Linux
 #    installers into it (.github/workflows/release.yml).
-# 3. Meanwhile, on this Mac: the Android APKs, the iPhone IPA and the browser extension.
+# 3. Meanwhile, on this Mac: the Mac installers, signed and notarized (crates/desktop/mac.sh),
+#    the Android APKs, the iPhone IPA and the browser extension.
 # 4. When all nine files are in the draft, publishes it. The website's download links follow
 #    "latest", so they switch to it at that moment.
 # 5. Puts the new version, date and sizes on the website with the AltStore source and latest.json,
 #    which the apps read once a day to show "Version 1.1.0 is out". Vercel deploys it on push.
 #
-# Needs: this Mac (the Android key and the iPhone build live here), gh signed in, Xcode, and
-# Android Studio. Takes about 30 minutes, most of it waiting for GitHub.
+# Needs: this Mac (the Developer ID, the Android key and the iPhone build live here), gh signed
+# in, Xcode, and Android Studio. Takes about 40 minutes.
 set -euo pipefail
 cd "$(dirname "$0")"
 root=$PWD
@@ -67,13 +68,14 @@ python3 mobile/ios/generate.py
 $try || { git add $numbered && git commit -q -m "Version $version"; }
 
 if ! $try; then
-  say "2. Draft release $tag; GitHub builds the computer installers"
+  say "2. Draft release $tag; GitHub builds the Windows and Linux installers"
   git push -q origin main
   gh release create "$tag" --draft --target "$(git rev-parse HEAD)" --title "One for All $version" --generate-notes >/dev/null
   git tag "$tag" && git push -q origin "$tag"
 fi
 
-say "3. Android, iPhone and the browser extension, here"
+say "3. Mac, Android, iPhone and the browser extension, here"
+crates/desktop/mac.sh "$work"
 (cd mobile/android && ./gradlew -q :app:assembleRelease)
 apk=mobile/android/app/build/outputs/apk/release
 cp "$apk/app-arm64-v8a-release.apk" "$work/OneForAll-Android.apk"
@@ -89,7 +91,7 @@ if $try; then
 fi
 gh release upload "$tag" "$work"/*.* --clobber
 
-say "4. Waiting for GitHub's installers"
+say "4. Waiting for GitHub's Windows and Linux installers"
 run=""
 for _ in $(seq 1 30); do
   run=$(gh run list --workflow Build --branch "$tag" --limit 1 --json databaseId -q '.[0].databaseId')
@@ -100,7 +102,7 @@ gh run watch "$run" --exit-status --interval 60 >/dev/null || echo "Some builds 
 want="OneForAll-Mac-AppleChip.dmg OneForAll-Mac-Intel.dmg OneForAll-Windows-setup.exe OneForAll-Linux.deb OneForAll-Linux.AppImage OneForAll-Android.apk OneForAll-Android-older.apk OneForAll-iPhone.ipa OneForAll-browser-extension.zip"
 have=$(gh release view "$tag" --json assets -q '.assets[].name')
 missing=$(for f in $want; do grep -qx "$f" <<<"$have" || echo "$f"; done)
-[ -z "$missing" ] || fail "Not published, these are missing from the draft: $missing. Rebuild one system with: gh workflow run Build -f tag=$tag -f only=Linux; then run: gh release edit $tag --draft=false --latest, and site/release.py $version."
+[ -z "$missing" ] || fail "Not published, these are missing from the draft: $missing. Rebuild one system with: gh workflow run Build -f tag=$tag -f only=Linux (a Mac one with crates/desktop/mac.sh); then run: gh release edit $tag --draft=false --latest, and site/release.py $version."
 gh release edit "$tag" --draft=false --latest >/dev/null
 say "Published: https://github.com/khaledOghli/one-for-all-downloader/releases/tag/$tag"
 

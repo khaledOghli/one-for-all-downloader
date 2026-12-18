@@ -243,7 +243,8 @@ CAPTCHAs or access limits.
 
 ## Not tested
 
-Windows, Linux and Intel Mac builds, notarisation, Docker, sign-in on real sites,
+Windows and Linux builds, the Intel Mac build on a real Intel Mac (it is notarized and its
+helpers run under Rosetta), Docker, sign-in on real sites,
 browser cookies, proxies, file drop, notifications and sounds.
 
 ## Rows and words (2 December 2026)
